@@ -960,6 +960,199 @@
     });
   })();
 </script>
+<!-- Website Rating Section (At the very end of the page) -->
+<section id="websiteRatingSection" class="sp-rating-card">
+  <h3 class="sp-rating-title">Rate Sugarplum Studio</h3>
+  <p class="sp-rating-sub">Tap a star to let us know how much you liked our website!</p>
+
+  <div class="sp-stars" id="spStars" role="radiogroup" aria-label="Website rating">
+    <button type="button" class="sp-star" data-value="1" aria-label="1 star">★</button>
+    <button type="button" class="sp-star" data-value="2" aria-label="2 stars">★</button>
+    <button type="button" class="sp-star" data-value="3" aria-label="3 stars">★</button>
+    <button type="button" class="sp-star" data-value="4" aria-label="4 stars">★</button>
+    <button type="button" class="sp-star" data-value="5" aria-label="5 stars">★</button>
+  </div>
+
+  <p class="sp-rating-label" id="spRatingLabel">Select your rating</p>
+
+  <textarea
+    id="spRatingNote"
+    class="sp-rating-input"
+    rows="2"
+    placeholder="Write a sweet note (optional)..."
+  ></textarea>
+
+  <button type="button" id="spSubmitRating" class="sp-rating-btn">Submit Rating</button>
+  <p class="sp-rating-thanks" id="spRatingThanks" aria-live="polite"></p>
+</section>
+
+<style>
+  .sp-rating-card {
+    max-width: 460px;
+    margin: 22px auto 95px;
+    padding: 18px 16px;
+    background: #fff7fb;
+    border: 2px solid #f7b7d2;
+    border-radius: 22px;
+    text-align: center;
+    font-family: 'Quicksand', sans-serif;
+    box-shadow: 0 8px 20px rgba(186, 63, 115, 0.12);
+    color: #5e213b;
+  }
+
+  .sp-rating-title {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+    color: #ba3f73;
+    font-weight: 700;
+  }
+
+  .sp-rating-sub {
+    margin: 0 0 12px;
+    font-size: 0.86rem;
+    color: #7a2e4d;
+  }
+
+  .sp-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .sp-star {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: #f3c6d8;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+    padding: 2px;
+  }
+
+  .sp-star:hover,
+  .sp-star.active {
+    color: #ffb703;
+    transform: scale(1.15);
+  }
+
+  .sp-rating-label {
+    margin: 0 0 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #ba3f73;
+  }
+
+  .sp-rating-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1.5px solid #f5a6c7;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.86rem;
+    color: #5e213b;
+    background: #ffffff;
+    resize: none;
+    margin-bottom: 10px;
+    outline: none;
+  }
+
+  .sp-rating-input:focus {
+    border-color: #ba3f73;
+  }
+
+  .sp-rating-btn {
+    background: linear-gradient(135deg, #ff7eb3, #ba3f73);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(186, 63, 115, 0.24);
+  }
+
+  .sp-rating-btn:hover {
+    opacity: 0.92;
+  }
+
+  .sp-rating-thanks {
+    margin: 10px 0 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #2b7a4b;
+  }
+</style>
+
+<script>
+  (function () {
+    const labels = {
+      1: "1/5 - Needs improvement",
+      2: "2/5 - It's okay",
+      3: "3/5 - Cute & nice!",
+      4: "4/5 - Loved it!",
+      5: "5/5 - Super amazing!"
+    };
+
+    let selectedRating = 0;
+    const stars = document.querySelectorAll("#spStars .sp-star");
+    const labelEl = document.getElementById("spRatingLabel");
+    const noteEl = document.getElementById("spRatingNote");
+    const submitBtn = document.getElementById("spSubmitRating");
+    const thanksEl = document.getElementById("spRatingThanks");
+
+    function highlightStars(count) {
+      stars.forEach(function (star) {
+        const val = Number(star.getAttribute("data-value"));
+        star.classList.toggle("active", val <= count);
+      });
+    }
+
+    // Purani saved rating load karein (agar user ne pehle rate kiya ho)
+    const saved = localStorage.getItem("sp_website_rating");
+    if (saved) {
+      selectedRating = Number(saved);
+      highlightStars(selectedRating);
+      labelEl.textContent = labels[selectedRating] || "";
+    }
+
+    stars.forEach(function (star) {
+      star.addEventListener("mouseenter", function () {
+        highlightStars(Number(star.getAttribute("data-value")));
+      });
+
+      star.addEventListener("mouseleave", function () {
+        highlightStars(selectedRating);
+      });
+
+      star.addEventListener("click", function () {
+        selectedRating = Number(star.getAttribute("data-value"));
+        highlightStars(selectedRating);
+        labelEl.textContent = labels[selectedRating];
+        thanksEl.textContent = "";
+      });
+    });
+
+    submitBtn.addEventListener("click", function () {
+      if (!selectedRating) {
+        thanksEl.style.color = "#ba3f73";
+        thanksEl.textContent = "Please tap at least 1 star first!";
+        return;
+      }
+
+      localStorage.setItem("sp_website_rating", String(selectedRating));
+      const note = noteEl.value.trim();
+      thanksEl.style.color = "#2b7a4b";
+      thanksEl.textContent = note
+        ? "Thank you for rating us " + selectedRating + "/5! Your note has been saved."
+        : "Thank you for rating Sugarplum Studio " + selectedRating + "/5!";
+    });
+  })();
+</script>
 
 </body>
 </html>
