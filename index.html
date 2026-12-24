@@ -1077,5 +1077,95 @@
     }
   });
 </script>
+<!-- Pastel Background Music Box -->
+<button type="button" id="bgmToggleBtn" aria-pressed="true" style="
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 50;
+  background: rgba(255, 253, 253, 0.95);
+  color: #ba3f73;
+  border: 2px solid #ffd6e7;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(224, 93, 148, 0.22);
+">🎵 Music: ON</button>
+
+<script>
+(function initSugarplumBGM() {
+  let bgmEnabled = true;
+  let bgmStarted = false;
+  let bgmCtx = null;
+  let bgmTimer = null;
+  let step = 0;
+
+  // Soft pastel lullaby / music-box notes (Hz)
+  const melody = [
+    523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+    587.33, 698.46, 880.00, 698.46, // D5 F5 A5 F5
+    659.25, 783.99, 1046.5, 783.99, // E5 G5 C6 G5
+    587.33, 659.25, 523.25, 0       // D5 E5 C5 rest
+  ];
+
+  const bgmBtn = document.getElementById("bgmToggleBtn");
+
+  function playMusicNote(freq) {
+    if (!bgmEnabled || !freq) return;
+    try {
+      if (!bgmCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) bgmCtx = new Ctx();
+      }
+      if (!bgmCtx) return;
+      if (bgmCtx.state === "suspended") bgmCtx.resume();
+
+      const now = bgmCtx.currentTime;
+      const osc = bgmCtx.createOscillator();
+      const gain = bgmCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      // Gentle low volume so touch sounds still stand out
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.032, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.52);
+
+      osc.connect(gain);
+      gain.connect(bgmCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.54);
+    } catch (_) {}
+  }
+
+  function startLoop() {
+    if (bgmTimer) return;
+    bgmStarted = true;
+    bgmTimer = setInterval(() => {
+      if (!bgmEnabled) return;
+      playMusicNote(melody[step % melody.length]);
+      step++;
+    }, 520);
+  }
+
+  // Start softly on first touch/click anywhere (required by mobile browsers)
+  document.addEventListener("pointerdown", () => {
+    if (bgmEnabled && !bgmStarted) startLoop();
+  }, { once: true });
+
+  bgmBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    bgmEnabled = !bgmEnabled;
+    bgmBtn.textContent = bgmEnabled ? "🎵 Music: ON" : "🔇 Music: OFF";
+    bgmBtn.setAttribute("aria-pressed", String(bgmEnabled));
+    if (bgmEnabled && !bgmStarted) startLoop();
+  });
+})();
+</script>
+
 </body>
 </html>
