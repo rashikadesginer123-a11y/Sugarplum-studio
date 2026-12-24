@@ -1166,6 +1166,112 @@
   });
 })();
 </script>
+<!-- Queries & Support Section -->
+<section id="querySection" class="order-box">
+  <h2>💌 Have a Query?</h2>
+  <p class="subtitle">
+    Questions about custom orders, delivery, or Mega Scoop? Message us below or email
+    <a href="mailto:Rashikadesginer123@gmail.com" style="color: var(--accent-dark); font-weight: 700;">Rashikadesginer123@gmail.com</a>
+    <button type="button" id="copyEmailBtn" class="pill" style="padding: 4px 12px; font-size: 0.82rem; margin-left: 6px;">Copy Email</button>
+  </p>
+
+  <form id="queryForm" method="POST" action="https://formspree.io/f/mpproeaw">
+    <input type="hidden" name="_subject" value="New Sugarplum Studio Query">
+    <input type="hidden" name="form_type" value="Customer Query">
+    <input type="hidden" name="studio_email" value="Rashikadesginer123@gmail.com">
+    <input type="text" name="_gotcha" style="display:none;" tabindex="-1" autocomplete="off">
+
+    <div class="form-row">
+      <div class="field">
+        <label for="queryName">👤 Your Name *</label>
+        <input type="text" id="queryName" name="name" placeholder="Your name" required>
+      </div>
+      <div class="field">
+        <label for="queryEmail">📧 Your Email (for reply) *</label>
+        <input type="email" id="queryEmail" name="_replyto" placeholder="yourname@example.com" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="queryMessage">💬 Your Question / Query *</label>
+      <textarea id="queryMessage" name="query_message" rows="3" placeholder="Ask about pricing, custom colours, Scoop tiers, or shipping..." required></textarea>
+    </div>
+
+    <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem;">📩 Send Query</button>
+  </form>
+
+  <div id="queryReceipt" class="receipt-box hidden"></div>
+</section>
+
+<script>
+(function initSugarplumQueries() {
+  const queryForm = document.getElementById("queryForm");
+  const queryReceipt = document.getElementById("queryReceipt");
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  const studioEmail = "Rashikadesginer123@gmail.com";
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      try {
+        await navigator.clipboard.writeText(studioEmail);
+        copyEmailBtn.textContent = "Copied! ✓";
+      } catch (_) {
+        copyEmailBtn.textContent = studioEmail;
+      }
+      if (typeof playSound === "function") playSound("pop", 120);
+      if (typeof guiderSay === "function") guiderSay("Copied Rashikadesginer123@gmail.com! 📋💖");
+      setTimeout(() => { copyEmailBtn.textContent = "Copy Email"; }, 2200);
+    });
+  }
+
+  if (!queryForm) return;
+
+  queryForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = queryForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending Query... 📩";
+
+    const formData = new FormData(queryForm);
+
+    try {
+      const response = await fetch("https://formspree.io/f/mpproeaw", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        if (typeof playSound === "function") playSound("sparkle");
+        if (typeof guiderSay === "function") guiderSay("Your query is on its way to Sugarplum Studio! 💌");
+        queryReceipt.classList.remove("hidden");
+        queryReceipt.innerHTML = `
+          <h3>💌 Query Sent!</h3>
+          <p>We received your question from <strong>${formData.get("name")}</strong> and will reply to <strong>${formData.get("_replyto")}</strong>.</p>
+        `;
+        queryForm.reset();
+      } else {
+        if (typeof playSound === "function") playSound("softError");
+        const errorMsg = result.errors
+          ? result.errors.map((err) => err.message).join(", ")
+          : "Formspree could not process your query.";
+        queryReceipt.classList.remove("hidden");
+        queryReceipt.innerHTML = `<p><strong>Submission failed:</strong> ${errorMsg}</p>`;
+      }
+    } catch (err) {
+      if (typeof playSound === "function") playSound("softError");
+      queryReceipt.classList.remove("hidden");
+      queryReceipt.innerHTML = "<p><strong>Network error:</strong> Could not reach Formspree. Please try again.</p>";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "📩 Send Query";
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
