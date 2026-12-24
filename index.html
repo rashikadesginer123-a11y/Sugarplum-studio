@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugarplum Studio | Little Whispers & Curiosities ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #140e1f;
+            --bg-card: #1f1630;
+            --bg-elevated: #291d3d;
+            --border-glow: rgba(232, 165, 208, 0.25);
+            --text-main: #f4ecf7;
+            --text-muted: #b8a5c7;
+            --accent-rose: #e87ea1;
+            --accent-gold: #f5d08a;
+            --accent-lavender: #b388eb;
+            --accent-mint: #80ed99;
+            --shadow-mystic: 0 14px 35px rgba(0, 0, 0, 0.55);
+            --glow-soft: 0 0 20px rgba(232, 126, 161, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(179, 136, 235, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 60%, rgba(232, 126, 161, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(245, 208, 138, 0.08) 0%, transparent 50%);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* Floating Starlight Background */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 20px 30px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 140px 70px, var(--accent-gold), rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 290px 160px, var(--accent-rose), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 420px 90px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 550px 210px, var(--accent-lavender), rgba(0,0,0,0));
+            background-size: 600px 300px;
+            opacity: 0.45;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 28px;
+            background: rgba(31, 22, 48, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            border-radius: 999px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-mystic);
+            position: sticky;
+            top: 16px;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.35rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-rose);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 70px 24px;
+            background: linear-gradient(145deg, rgba(41, 29, 61, 0.9), rgba(20, 14, 31, 0.95));
+            border-radius: 32px;
+            border: 1px solid var(--border-glow);
+            box-shadow: var(--shadow-mystic);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(245, 208, 138, 0.12);
+            border: 1px solid rgba(245, 208, 138, 0.35);
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            margin: 0 0 16px 0;
+            background: linear-gradient(to right, #fff, var(--accent-rose), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 30px auto;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-rose), #c4547b);
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--glow-soft);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(232, 126, 161, 0.55);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--accent-gold);
+            color: var(--accent-gold);
+            box-shadow: none;
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(245, 208, 138, 0.12);
+            box-shadow: 0 0 18px rgba(245, 208, 138, 0.25);
+        }
+
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            margin: 60px 0 32px 0;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin: 0 0 8px 0;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Lore / Story Box */
+        .lore-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+
+        .lore-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow-mystic);
+        }
+
+        .lore-card h3 {
+            color: var(--accent-rose);
+            margin-top: 0;
+            font-size: 1.25rem;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .pill {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-glow);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pill:hover, .pill.active {
+            background: linear-gradient(135deg, var(--accent-rose), #b94a72);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: var(--glow-soft);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 26px;
+            border: 1px solid var(--border-glow);
+            box-shadow: var(--shadow-mystic);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-rose);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(179, 136, 235, 0.16);
+            color: var(--accent-lavender);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .card-icon {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+
+        .product-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            color: #fff;
+        }
+
+        .product-lore {
+            font-style: italic;
+            color: var(--accent-gold);
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .product-meta {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 22px 0;
+            font-size: 0.88rem;
+            color: #d9c8e8;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            padding-top: 12px;
+        }
+
+        .product-meta li {
+            margin-bottom: 6px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price-tag {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-mint);
+        }
+
+        /* Secret Riddle Box */
+        .mystery-vault {
+            background: linear-gradient(135deg, #251938, #171024);
+            border: 1px solid rgba(245, 208, 138, 0.35);
+            border-radius: 28px;
+            padding: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow-mystic);
+        }
+
+        .mystery-vault h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--accent-gold);
+            margin-top: 0;
+        }
+
+        .vault-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            max-width: 480px;
+            margin: 20px auto 0 auto;
+            flex-wrap: wrap;
+        }
+
+        /* Order Form Section */
+        .order-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: var(--shadow-mystic);
+            max-width: 820px;
+            margin: 0 auto 60px auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 680px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                border-radius: 24px;
+            }
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--accent-gold);
+            font-size: 0.92rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(232, 165, 208, 0.3);
+            background: var(--bg-elevated);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-rose);
+            box-shadow: 0 0 12px rgba(232, 126, 161, 0.3);
+        }
+
+        select:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .dynamic-box {
+            background: rgba(179, 136, 235, 0.08);
+            border: 1px dashed var(--accent-lavender);
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Status & Receipt Modal */
+        .receipt-box {
+            margin-top: 24px;
+            padding: 24px;
+            border-radius: 20px;
+            background: rgba(128, 237, 153, 0.1);
+            border: 1px solid var(--accent-mint);
+            color: #e8fff0;
+        }
+
+        /* FAQ & Footer */
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+        }
+
+        .faq-item h4 {
+            margin: 0 0 8px 0;
+            color: var(--accent-rose);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-glow);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <!-- Sticky Navigation -->
+    <nav>
+        <a href="#" class="nav-brand">✦ Sugarplum Studio</a>
+        <div class="nav-links">
+            <a href="#lore">The Archive</a>
+            <a href="#catalog">Curiosities</a>
+            <a href="#vault">Secret Vault</a>
+            <a href="#orderSection">Commission Order</a>
+            <a href="#faq">Whispers & FAQ</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero">
+        <span class="hero-badge">✦ Handcrafted After Midnight ✦</span>
+        <h1>Sugarplum Studio</h1>
+        <p>
+            Welcome to a quiet corner where threads, clay, paper, and starlight are woven into keepsakes. 
+            Every charm, mandala, and letter holds a tiny secret waiting for its rightful keeper.
+        </p>
+        <div>
+            <a href="#catalog" class="btn">Explore the Curiosities</a>
+            <a href="#orderSection" class="btn btn-outline">Summon a Custom Order</a>
+        </div>
+    </header>
+
+    <!-- Mysterious Lore Section -->
+    <section id="lore">
+        <div class="section-header">
+            <h2>The Studio Archive</h2>
+            <p>Why no two pieces from our table ever turn out quite the same</p>
+        </div>
+        <div class="lore-grid">
+            <div class="lore-card">
+                <h3>🕯️ Crafted in Quiet Hours</h3>
+                <p>Each piece is sculpted, folded, and knotted slowly by hand—never rushed by machines. Small imperfections are signatures of real human magic.</p>
+            </div>
+            <div class="lore-card">
+                <h3>📜 Sealed with Intent</h3>
+                <p>Whether it is a gift hamper or a single keychain, every parcel leaves our desk wrapped in parchment whispers and protective charm.</p>
+            </div>
+            <div class="lore-card">
+                <h3>🌙 Made to Order</h3>
+                <p>We keep no crowded warehouse. Your chosen treasure only begins taking shape the moment your request arrives in our ledger.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog & Filter Section -->
+    <section id="catalog">
+        <div class="section-header">
+            <h2>The Curio Collection</h2>
+            <p>Filter by craft discipline or select any artifact to pre-fill your order scroll</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-bar">
+            <button class="pill active" data-filter="all">✨ All Curiosities (8)</button>
+            <button class="pill" data-filter="Keychains">🎀 Keychains</button>
+            <button class="pill" data-filter="Framed Mandala Arts">🌸 Framed Mandala Arts</button>
+            <button class="pill" data-filter="Gift Hampers">🎁 Gift Hampers</button>
+            <button class="pill" data-filter="Room Décor">☁️ Room Décor</button>
+            <button class="pill" data-filter="Greeting Cards">💌 Greeting Cards</button>
+            <button class="pill" data-filter="Pipe Cleaner Crafts">🦋 Pipe Cleaner Crafts</button>
+            <button class="pill" data-filter="Clay Arts">🧁 Clay Arts</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+            <!-- Item 1 -->
+            <div class="product-card" data-category="Keychains">
+                <span class="card-tag">Keychains</span>
+                <div class="card-icon">🎀</div>
+                <h3>Starlight Ribbon Keychain</h3>
+                <div class="product-lore">"A pocket-sized talisman for wandering keys."</div>
+                <p class="product-desc">Delicately beaded and knotted charm designed to dangle from diaries, satchels, or secret lockboxes.</p>
+                <ul class="product-meta">
+                    <li>✦ Material: Satin cord, glass beads & alloy clasp</li>
+                    <li>✦ Custom Note: Includes recipient initial charm</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹100</span>
+                    <button class="btn order-trigger" data-cat="Keychains" data-prod="Starlight Ribbon Keychain (₹100)">Select & Order</button>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="product-card" data-category="Framed Mandala Arts">
+                <span class="card-tag">Mandala Art</span>
+                <div class="card-icon">🌸</div>
+                <h3>Midnight Geometry Mandala</h3>
+                <div class="product-lore">"Symmetry drawn stroke by meditative stroke."</div>
+                <p class="product-desc">Intricate hand-inked mandala art mounted inside a protective display frame to calm any study desk or wall.</p>
+                <ul class="product-meta">
+                    <li>✦ Medium: Archival fine-liners on textured sheet</li>
+                    <li>✦ Finish: Matte black/wood frame ready to hang</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹350</span>
+                    <button class="btn order-trigger" data-cat="Framed Mandala Arts" data-prod="Midnight Geometry Mandala (₹350)">Select & Order</button>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-card" data-category="Gift Hampers">
+                <span class="card-tag">Gift Hampers</span>
+                <div class="card-icon">🎁</div>
+                <h3>Moonlit Birthday Treasure Box</h3>
+                <div class="product-lore">"A curated chest of small wonders."</div>
+                <p class="product-desc">Includes a handmade keychain, mini clay trinket, handwritten scroll card, and pastel tissue wrapping.</p>
+                <ul class="product-meta">
+                    <li>✦ Contents: 4 handcrafted keepsakes + wax seal</li>                    <li>✦ Personalization: Custom recipient name tag</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹550</span>
+                    <button class="btn order-trigger" data-cat="Gift Hampers" data-prod="Moonlit Birthday Treasure Box (₹550)">Select & Order</button>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="product-card" data-category="Gift Hampers">
+                <span class="card-tag">Gift Hampers</span>
+                <div class="card-icon">🕯️</div>
+                <h3>Enchanted Festival Hamper</h3>
+                <div class="product-lore">"Warmth packed in ribbon and gold."</div>
+                <p class="product-desc">Festive edition box featuring decorative tea-light holders, mandala mini-card, and artisanal crafts.</p>
+                <ul class="product-meta">
+                    <li>✦ Contents: Festive décor + personalized card</li>
+                    <li>✦ Packaging: Keepsake rigid gift box</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹650</span>
+                    <button class="btn order-trigger" data-cat="Gift Hampers" data-prod="Enchanted Festival Hamper (₹650)">Select & Order</button>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="product-card" data-category="Room Décor">
+                <span class="card-tag">Room Décor</span>
+                <div class="card-icon">☁️</div>
+                <h3>Dreamweaver Wall Hanging</h3>
+                <div class="product-lore">"Soft clouds & twilight threads for quiet rooms."</div>
+                <p class="product-desc">Handcrafted aesthetic wall piece tailored in your chosen colour palette to transform cozy corners.</p>
+                <ul class="product-meta">
+                    <li>✦ Custom Colour: Choose any 2 pastel or dark shades</li>
+                    <li>✦ Size: Approx. 14 inches drop length</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹280</span>
+                    <button class="btn order-trigger" data-cat="Room Décor" data-prod="Dreamweaver Wall Hanging (₹280)">Select & Order</button>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="product-card" data-category="Greeting Cards">
+                <span class="card-tag">Greeting Cards</span>
+                <div class="card-icon">💌</div>
+                <h3>Secret Fold Occasion Card</h3>
+                <div class="product-lore">"Words hidden inside layered paper doors."</div>
+                <p class="product-desc">Multi-layered pop-up and calligraphy greeting card crafted specifically for birthdays, anniversaries, or farewells.</p>
+                <ul class="product-meta">
+                    <li>✦ Includes: Matching hand-lined envelope</li>
+                    <li>✦ Custom Occasion: Written to match your story</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹140</span>
+                    <button class="btn order-trigger" data-cat="Greeting Cards" data-prod="Secret Fold Occasion Card (₹140)">Select & Order</button>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="product-card" data-category="Pipe Cleaner Crafts">
+                <span class="card-tag">Pipe Cleaner Crafts</span>
+                <div class="card-icon">🦋</div>
+                <h3>Velvet Flutter Bag Charm & Bouquet</h3>
+                <div class="product-lore">"Everlasting petals and plush creatures."</div>
+                <p class="product-desc">Sculpted from soft pastel chenille stems into eternal flowers or whimsical butterflies that never fade.</p>
+                <ul class="product-meta">
+                    <li>✦ Texture: Ultra-soft plush velvet wire</li>
+                    <li>✦ Durability: Bendable & everlasting</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹160</span>
+                    <button class="btn order-trigger" data-cat="Pipe Cleaner Crafts" data-prod="Velvet Flutter Bag Charm & Bouquet (₹160)">Select & Order</button>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="product-card" data-category="Clay Arts">
+                <span class="card-tag">Clay Arts</span>
+                <div class="card-icon">🧁</div>
+                <h3>Sculpted Clay Trinket Dish & Charm</h3>
+                <div class="product-lore">"Molded from earth, painted with dreamlight."</div>
+                <p class="product-desc">Hand-sculpted air-dry clay ring dish or miniature figurine sealed with a glossy, water-resistant varnish.</p>
+                <ul class="product-meta">
+                    <li>✦ Custom Colour: Painted in your chosen palette</li>
+                    <li>✦ Finish: High-gloss protective glaze</li>
+                </ul>
+                <div class="card-footer">
+                    <span class="price-tag">₹220</span>
+                    <button class="btn order-trigger" data-cat="Clay Arts" data-prod="Sculpted Clay Trinket Dish & Charm (₹220)">Select & Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Mystery Vault -->
+    <section id="vault" class="mystery-vault">
+        <h3>🔮 The Midnight Riddle Vault</h3>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+            Solve the studio's whisper to unlock a secret complimentary charm code for your order:<br>
+            <em>"I have cities, but no houses; forests, but no trees; and water, but no fish. What am I?"</em>
+        </p>
+        <div class="vault-input-group">
+            <input type="text" id="riddleInput" placeholder="Whisper your answer...">
+            <button type="button" class="btn" id="unlockVaultBtn">Unlock</button>
+        </div>
+        <p id="vaultMessage" style="margin-top: 14px; font-weight: 700;"></p>
+    </section>
+
+    <!-- Complete Detailed Order Form -->
+    <section id="orderSection">
+        <div class="section-header">
+            <h2>Commission Your Order</h2>
+            <p>Fill in your full details below so our studio can craft and dispatch your parcel</p>
+        </div>
+
+        <div class="order-wrapper">
+            <form id="orderForm">
+                <div class="form-grid">
+                    <!-- Customer Full Name -->
+                    <div class="field">
+                        <label for="customerName">Full Name *</label>
+                        <input type="text" id="customerName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="field">
+                        <label for="customerPhone">Mobile / WhatsApp Number *</label>
+                        <input type="tel" id="customerPhone" placeholder="e.g., +91 98765 43210" required>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="field full-width">
+                        <label for="customerEmail">Email Address *</label>
+                        <input type="email" id="customerEmail" placeholder="you@example.com" required>
+                    </div>
+
+                    <!-- Product Category -->
+                    <div class="field">
+                        <label for="categorySelect">1. Select Category *</label>
+                        <select id="categorySelect" required>
+                            <option value="">-- Choose a Category --</option>
+                            <option value="Keychains">🎀 Keychains</option>
+                            <option value="Framed Mandala Arts">🌸 Framed Mandala Arts</option>
+                            <option value="Gift Hampers">🎁 Gift Hampers</option>
+                            <option value="Room Décor">☁️ Room Décor</option>
+                            <option value="Greeting Cards">💌 Greeting Cards</option>
+                            <option value="Pipe Cleaner Crafts">🦋 Pipe Cleaner Crafts</option>
+                            <option value="Clay Arts">🧁 Clay Arts</option>
+                        </select>
+                    </div>
+
+                    <!-- Specific Product -->
+                    <div class="field">
+                        <label for="productSelect">2. Select Curiosity / Item *</label>
+                        <select id="productSelect" required disabled>
+                            <option value="">Select category first</option>
+                        </select>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="field">
+                        <label for="quantityInput">Quantity *</label>
+                        <input type="number" id="quantityInput" min="1" max="25" value="1" required>
+                    </div>
+
+                    <!-- Secret Promo Code -->
+                    <div class="field">
+                        <label for="secretCodeInput">Secret Vault Code (Optional)</label>
+                        <input type="text" id="secretCodeInput" placeholder="e.g., STARLIGHT">
+                    </div>
+                </div>
+
+                <!-- Dynamic Customization Fields -->
+                <div id="dynamicFieldsContainer" class="dynamic-box hidden">
+                    <div id="colourField" class="field hidden">
+                        <label for="colourInput">Preferred Colour Palette *</label>
+                        <input type="text" id="colourInput" placeholder="e.g., Pastel Lavender & Gold, Midnight Blue...">
+                    </div>
+
+                    <div id="occasionField" class="field hidden">
+                        <label for="occasionInput">Occasion & Card Message *</label>
+                        <input type="text" id="occasionInput" placeholder="e.g., Best Friend's Birthday - 'Stay Magical'">
+                    </div>
+
+                    <div id="recipientField" class="field hidden">
+                        <label for="recipientInput">Recipient Name / Initials for Charm *</label>
+                        <input type="text" id="recipientInput" placeholder="e.g., Letter 'R' or Full Name">
+                    </div>
+                </div>
+
+                <!-- Full Delivery Address -->
+                <div class="field">
+                    <label for="deliveryAddress">Complete Delivery Address *</label>
+                    <textarea id="deliveryAddress" rows="3" placeholder="House/Flat No., Street/Sector, Landmark, City, State" required></textarea>
+                </div>
+
+                <div class="form-grid">
+                    <!-- Pincode -->
+                    <div class="field">
+                        <label for="pincodeInput">PIN Code *</label>
+                        <input type="text" id="pincodeInput" placeholder="6-digit PIN code" required>
+                    </div>
+
+                    <!-- Special Instructions -->
+                    <div class="field">
+                        <label for="extraNotes">Extra Whispers / Custom Requests</label>
+                        <input type="text" id="extraNotes" placeholder="Gift wrap style, delivery date notes...">
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn" style="width: 100%; font-size: 1.05rem; margin-top: 10px;">
+                    ✦ Seal & Submit Order Request
+                </button>
+            </form>
+
+            <!-- Order Confirmation Summary -->
+            <div id="orderReceipt" class="receipt-box hidden"></div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" style="max-width: 820px; margin: 0 auto 60px auto;">
+        <div class="section-header">
+            <h2>Whispers & Questions</h2>
+            <p>Everything you need to know before placing your commission</p>
+        </div>
+        <div class="faq-item">
+            <h4>⏳ How long does each handmade piece take?</h4>
+            <p>Small charms and cards take 2–3 days. Framed mandalas, clay sculptures, and custom hampers take 4–6 days to cure and finish properly.</p>
+        </div>
+        <div class="faq-item">
+            <h4>📦 How do I confirm payment and tracking?</h4>
+            <p>Once you submit your order scroll above, your unique Order ID is generated immediately. We reach out via WhatsApp or Email with preview photos before dispatch.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-family: 'Cinzel Decorative', cursive; color: var(--accent-gold); font-size: 1.1rem;">
+            ✦ Sugarplum Studio ✦
+        </p>
+        <p>Little things, made with love & midnight magic ♡</p>
+    </footer>
+</div>
+
+<script>
+// Complete Catalog Mapping
+const catalogOptions = {
+    "Keychains": [
+        "Starlight Ribbon Keychain (₹100)",
+        "Custom Initial Beaded Keychain (₹120)"
+    ],
+    "Framed Mandala Arts": [
+        "Midnight Geometry Mandala (₹350)",
+        "Golden Sunburst Framed Mandala (₹420)"
+    ],
+    "Gift Hampers": [
+        "Moonlit Birthday Treasure Box (₹550)",
+        "Enchanted Festival Hamper (₹650)"
+    ],
+    "Room Décor": [
+        "Dreamweaver Wall Hanging (₹280)",
+        "Pastel Cloud Desk Garland (₹240)"
+    ],
+    "Greeting Cards": [
+        "Secret Fold Occasion Card (₹140)",
+        "Wax-Sealed Calligraphy Letter Set (₹180)"
+    ],
+    "Pipe Cleaner Crafts": [
+        "Velvet Flutter Bag Charm & Bouquet (₹160)",
+        "Eternal Pastel Tulip Trio (₹210)"
+    ],
+    "Clay Arts": [
+        "Sculpted Clay Trinket Dish & Charm (₹220)",
+        "Miniature Fairy Cottage Figurine (₹290)"
+    ]
+};
+
+// DOM Elements
+const categorySelect = document.getElementById("categorySelect");
+const productSelect = document.getElementById("productSelect");
+const dynamicBox = document.getElementById("dynamicFieldsContainer");
+
+const colourField = document.getElementById("colourField");
+const colourInput = document.getElementById("colourInput");
+
+const occasionField = document.getElementById("occasionField");
+const occasionInput = document.getElementById("occasionInput");
+
+const recipientField = document.getElementById("recipientField");
+const recipientInput = document.getElementById("recipientInput");
+
+// Populate Products & Toggle Dynamic Customization Fields
+function updateFormFields(selectedCategory, preselectProduct = "") {
+    const items = catalogOptions[selectedCategory] || [];
+
+    if (items.length === 0) {
+        productSelect.innerHTML = `<option value="">Select category first</option>`;
+        productSelect.disabled = true;
+    } else {
+        productSelect.innerHTML = items.map(item => `<option value="${item}">${item}</option>`).join('');
+        productSelect.disabled = false;
+        if (preselectProduct && items.includes(preselectProduct)) {
+            productSelect.value = preselectProduct;
+        }
+    }
+
+    // Determine required dynamic fields
+    const needsColour = (selectedCategory === "Room Décor" || selectedCategory === "Clay Arts" || selectedCategory === "Pipe Cleaner Crafts");
+    const needsOccasion = (selectedCategory === "Greeting Cards");
+    const allowsRecipient = (selectedCategory === "Keychains" || selectedCategory === "Gift Hampers");
+
+    colourField.classList.toggle("hidden", !needsColour);
+    colourInput.required = needsColour;
+
+    occasionField.classList.toggle("hidden", !needsOccasion);
+    occasionInput.required = needsOccasion;
+
+    recipientField.classList.toggle("hidden", !allowsRecipient);
+    recipientInput.required = allowsRecipient;
+
+    // Show outer box only if at least one dynamic field is active
+    const anyDynamic = needsColour || needsOccasion || allowsRecipient;
+    dynamicBox.classList.toggle("hidden", !anyDynamic);
+}
+
+// Listen to Category Dropdown Change
+categorySelect.addEventListener("change", (e) => {
+    updateFormFields(e.target.value);
+});
+
+// Category Filter Buttons
+document.querySelectorAll(".pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".product-card").forEach(card => {
+            card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+        });
+    });
+});
+
+// "Select & Order" Card Buttons -> Auto-fill & Scroll to Form
+document.querySelectorAll(".order-trigger").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const cat = btn.dataset.cat;
+        const prod = btn.dataset.prod;
+        categorySelect.value = cat;
+        updateFormFields(cat, prod);
+        document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+    });
+});
+
+// Mystery Riddle Vault Logic
+document.getElementById("unlockVaultBtn").addEventListener("click", () => {
+    const answer = document.getElementById("riddleInput").value.trim().toLowerCase();
+    const msgEl = document.getElementById("vaultMessage");
+    if (answer.includes("map")) {
+        msgEl.style.color = "#80ed99";
+        msgEl.textContent = "✨ Correct! Use code 'STARLIGHT' in your order form for a free mystery mini-charm!";
+        document.getElementById("secretCodeInput").value = "STARLIGHT";
+    } else {
+        msgEl.style.color = "#e87ea1";
+        msgEl.textContent = "🕯️ Not quite... think of something travelers unfold to find their way.";
+    }
+});
+
+// Form Submission & Detailed Receipt Generator
+document.getElementById("orderForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const orderId = "SP-" + Math.floor(100000 + Math.random() * 900000);
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const email = document.getElementById("customerEmail").value.trim();
+    const category = categorySelect.value;
+    const product = productSelect.value;
+    const qty = document.getElementById("quantityInput").value;
+    const address = document.getElementById("deliveryAddress").value.trim();
+    const pincode = document.getElementById("pincodeInput").value.trim();
+    const secretCode = document.getElementById("secretCodeInput").value.trim();
+    const notes = document.getElementById("extraNotes").value.trim();
+
+    let customDetail = "";
+    if (!colourField.classList.contains("hidden") && colourInput.value) {
+        customDetail += `<p><strong>Preferred Colours:</strong> ${colourInput.value}</p>`;
+    }
+    if (!occasionField.classList.contains("hidden") && occasionInput.value) {
+        customDetail += `<p><strong>Occasion / Message:</strong> ${occasionInput.value}</p>`;
+    }
+    if (!recipientField.classList.contains("hidden") && recipientInput.value) {
+        customDetail += `<p><strong>Recipient Name / Initials:</strong> ${recipientInput.value}</p>`;
+    }
+
+    const receipt = document.getElementById("orderReceipt");
+    receipt.innerHTML = `
+        <h3 style="margin-top:0; color:#80ed99;">✦ Order Scroll Sealed! (${orderId})</h3>
+        <p>Thank you, <strong>${name}</strong>. Your commission has been recorded in our midnight ledger.</p>
+        <hr style="border:0; border-top:1px dashed rgba(128,237,153,0.4); margin:14px 0;">
+        <p><strong>Item:</strong> ${product} (Qty: ${qty})</p>
+        <p><strong>Category:</strong> ${category}</p>
+        ${customDetail}
+        ${secretCode ? `<p><strong>Vault Code Applied:</strong> ${secretCode}</p>` : ""}
+        <p><strong>Contact:</strong> ${phone} | ${email}</p>
+        <p><strong>Delivery Address:</strong> ${address} - ${pincode}</p>
+        ${notes ? `<p><strong>Extra Notes:</strong> ${notes}</p>` : ""}
+    `;
+    receipt.classList.remove("hidden");
+    receipt.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>
+
+        
