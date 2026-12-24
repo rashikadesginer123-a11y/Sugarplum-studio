@@ -218,6 +218,134 @@
       </div>
     </div>
   </div>
+<!-- 9th Category: Scoop -->
+<div class="scoop-category-card" id="scoopCategoryCard">
+  <button type="button" class="scoop-main-btn" id="scoopToggleBtn" aria-expanded="false">
+    <span class="scoop-emoji">🥄</span>
+    <span class="scoop-label">Scoop</span>
+    <span class="scoop-arrow" id="scoopArrow">▼</span>
+  </button>
+
+  <div class="scoop-tiers" id="scoopTiers" hidden>
+    <div class="scoop-tier-item" data-tier="Mini Scoop">
+      <strong>✨ Mini Scoop</strong>
+      <span>Cute starter scoop with surprise goodies</span>
+    </div>
+    <div class="scoop-tier-item" data-tier="Common Scoop">
+      <strong>🌸 Common Scoop</strong>
+      <span>Balanced mix of popular treats & charms</span>
+    </div>
+    <div class="scoop-tier-item" data-tier="Mega Scoop">
+      <strong>👑 Mega Scoop</strong>
+      <span>Extra-big loaded scoop packed with favorites</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scoop-category-card {
+    max-width: 460px;
+    margin: 16px auto;
+    background: #fffdfd;
+    border: 2px solid #ffd6e7;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(224, 93, 148, 0.14);
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+  }
+  .scoop-main-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #fff5f9;
+    border: none;
+    color: #ba3f73;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .scoop-main-btn:hover {
+    background: #ffd6e7;
+  }
+  .scoop-emoji {
+    font-size: 1.3rem;
+  }
+  .scoop-tiers {
+    padding: 12px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .scoop-tiers[hidden] {
+    display: none;
+  }
+  .scoop-tier-item {
+    padding: 12px 14px;
+    background: #fff9fb;
+    border: 1.5px solid #ffd6e7;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: #7a2e4d;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .scoop-tier-item:hover,
+  .scoop-tier-item.selected {
+    background: #ffe8f1;
+    border-color: #e05d94;
+    transform: scale(1.01);
+  }
+  .scoop-tier-item strong {
+    color: #ba3f73;
+    font-size: 0.98rem;
+  }
+  .scoop-tier-item span {
+    font-size: 0.85rem;
+  }
+</style>
+
+<script>
+  (function () {
+    const toggleBtn = document.getElementById("scoopToggleBtn");
+    const tiersBox = document.getElementById("scoopTiers");
+    const arrow = document.getElementById("scoopArrow");
+    const tierItems = document.querySelectorAll(".scoop-tier-item");
+
+    toggleBtn.addEventListener("click", () => {
+      const isHidden = tiersBox.hasAttribute("hidden");
+      if (isHidden) {
+        tiersBox.removeAttribute("hidden");
+        toggleBtn.setAttribute("aria-expanded", "true");
+        arrow.textContent = "▲";
+      } else {
+        tiersBox.setAttribute("hidden", "");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        arrow.textContent = "▼";
+      }
+    });
+
+    tierItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        tierItems.forEach((el) => el.classList.remove("selected"));
+        item.classList.add("selected");
+
+        // Auto-fills a product/category input in your order form if one exists
+        const orderField = document.querySelector(
+          'input[name*="product" i], input[name*="item" i], select[name*="category" i], textarea'
+        );
+        if (orderField && !orderField.value.includes(item.dataset.tier)) {
+          orderField.value = item.dataset.tier;
+        }
+      });
+    });
+  })();
+</script>
 
   <section id="orderSection" class="order-box">
     <h2>💖 Place Your Order</h2>
