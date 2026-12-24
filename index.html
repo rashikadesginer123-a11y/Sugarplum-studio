@@ -532,8 +532,8 @@
       try {
         const res = await fetch(FORM_ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(data)
+          "application/json", "Accept": "application/json" },
+          body: newFormData(order form)
         });
         if (res.ok) {
           orderForm.reset();
