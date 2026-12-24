@@ -1153,6 +1153,167 @@
     });
   })();
 </script>
+<!-- Sugarplum Studio Full Cute Polish Pack -->
+<div id="spAmbientSparkles" aria-hidden="true"></div>
+
+<style>
+  /* 1. Soft Pastel Hover Lift & Glow on Craft Cards & Sections */
+  #orderSection,
+  #websiteRatingSection,
+  .scoop-box,
+  [class*="card"],
+  [class*="product"] {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #orderSection:hover,
+  #websiteRatingSection:hover,
+  .scoop-box:hover,
+  [class*="card"]:hover,
+  [class*="product"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(214, 79, 134, 0.18) !important;
+  }
+
+  /* 2. Cute Pink Dashed Dividers with Center Bow/Heart Accent */
+  .sp-cute-divider {
+    max-width: 340px;
+    margin: 26px auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e87aa4;
+    font-size: 0.9rem;
+  }
+
+  .sp-cute-divider::before,
+  .sp-cute-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 2px dashed #f5a6c7;
+  }
+
+  /* 3. Non-Blocking Ambient Floating Pastel Sparkles */
+  #spAmbientSparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .sp-float-dot {
+    position: absolute;
+    bottom: -20px;
+    font-size: 14px;
+    opacity: 0.45;
+    animation: spRiseSlow linear infinite;
+    user-select: none;
+  }
+
+  @keyframes spRiseSlow {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.45;
+    }
+    85% {
+      opacity: 0.35;
+    }
+    100% {
+      transform: translateY(-105vh) rotate(180deg);
+      opacity: 0;
+    }
+  }
+
+  /* 4. Rating Submit Pastel Confetti Burst */
+  #websiteRatingSection {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sp-burst-star {
+    position: absolute;
+    font-size: 16px;
+    pointer-events: none;
+    animation: spPopBurst 0.95s ease-out forwards;
+  }
+
+  @keyframes spPopBurst {
+    0% {
+      transform: translate(0, 0) scale(0.5);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(45deg);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    // A. Add cute dashed dividers automatically before Order, Email, and Rating sections
+    ["orderSection", "orderEmailEnd", "websiteRatingSection"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && !el.previousElementSibling?.classList.contains("sp-cute-divider")) {
+        const div = document.createElement("div");
+        div.className = "sp-cute-divider";
+        div.innerHTML = "<span>✦ ♡ ✦</span>";
+        el.parentNode.insertBefore(div, el);
+      }
+    });
+
+    // B. Gentle ambient pastel sparkles (kept light so text is always easy to read)
+    const sky = document.getElementById("spAmbientSparkles");
+    const symbols = ["✦", "♡", "✿", "✧"];
+    const colors = ["#ff85b3", "#f7a8c9", "#ffd166", "#d896ff"];
+
+    for (let i = 0; i < 14; i++) {
+      const dot = document.createElement("span");
+      dot.className = "sp-float-dot";
+      dot.textContent = symbols[i % symbols.length];
+      dot.style.left = Math.random() * 96 + "vw";
+      dot.style.color = colors[i % colors.length];
+      dot.style.fontSize = 11 + Math.floor(Math.random() * 8) + "px";
+      dot.style.animationDuration = 11 + Math.random() * 10 + "s";
+      dot.style.animationDelay = Math.random() * 8 + "s";
+      sky.appendChild(dot);
+    }
+
+    // C. Star burst celebration when visitor clicks "Submit Rating"
+    const ratingCard = document.getElementById("websiteRatingSection");
+    const submitBtn = document.getElementById("spSubmitRating");
+
+    if (ratingCard && submitBtn) {
+      submitBtn.addEventListener("click", function () {
+        const selected = ratingCard.querySelectorAll(".sp-star.active").length;
+        if (!selected) return;
+
+        for (let i = 0; i < 16; i++) {
+          const star = document.createElement("span");
+          star.className = "sp-burst-star";
+          star.textContent = i % 2 === 0 ? "★" : "♡";
+          star.style.color = colors[i % colors.length];
+          star.style.left = "50%";
+          star.style.top = "65%";
+
+          const angle = (Math.PI * 2 * i) / 16;
+          const dist = 55 + Math.random() * 75;
+          star.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+          star.style.setProperty("--dy", Math.sin(angle) * dist - 20 + "px");
+
+          ratingCard.appendChild(star);
+          setTimeout(function () {
+            star.remove();
+          }, 1000);
+        }
+      });
+    }
+  })();
+</script>
 
 </body>
 </html>
