@@ -1272,6 +1272,475 @@
   });
 })();
 </script>
+<style>
+  /* Sticky frosted nav bar */
+  .sp-topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 auto 18px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(255, 253, 253, 0.86);
+    backdrop-filter: blur(10px);
+    border: 2px solid #fff;
+    box-shadow: 0 8px 22px rgba(224, 93, 148, 0.14);
+  }
+  .sp-brand {
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-size: 0.98rem;
+  }
+  .sp-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sp-nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 6px 11px;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .sp-nav a:hover {
+    background: var(--pink);
+    color: var(--accent-dark);
+  }
+
+  /* Boutique card glow + vibe tag */
+  .product-card:hover {
+    border-color: #ffb8d6;
+    box-shadow: 0 16px 32px rgba(224, 93, 148, 0.22);
+  }
+  .sp-vibe-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--lavender);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  /* Mega Scoop highlight */
+  .scoop-tier-item[data-tier="Mega Scoop"] {
+    border-color: #e05d94;
+    background: linear-gradient(135deg, #fff5f9, #f6efff);
+  }
+  .sp-popular-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    background: var(--accent);
+    color: #fff;
+    vertical-align: middle;
+  }
+
+  /* Recent Love strip */
+  .sp-love-strip {
+    max-width: 780px;
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .sp-love-card {
+    background: rgba(255, 253, 253, 0.92);
+    border: 2px solid #fff;
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    font-size: 0.88rem;
+  }
+  .sp-love-card strong {
+    display: block;
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+  }
+  .sp-love-note {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* Mobile clearance for floating widgets */
+  footer {
+    padding-bottom: 92px !important;
+  }
+</style>
+
+<script>
+(function polishSugarplumStudio() {
+  // 1. Add SVG bow favicon & Open Graph tags for nicer link previews
+  const svgIcon = encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd6e7"/><text x="32" y="43" font-size="34" text-anchor="middle">🎀</text></svg>'
+  );
+  if (!document.querySelector('link[rel="icon"]')) {
+    const link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/svg+xml";
+    link.href = "data:image/svg+xml," + svgIcon;
+    document.head.appendChild(link);
+  }
+  const ogData = [
+    ["og:title", "Sugarplum Studio"],
+    ["og:description", "Handmade pastel keychains, mandalas, hampers, clay arts & Scoops."]
+  ];
+  ogData.forEach(([prop, content]) => {
+    if (!document.querySelector(`meta[property="${prop}"]`)) {
+      const meta = document.createElement("meta");
+      meta.setAttribute("property", prop);
+      meta.content = content;
+      document.head.appendChild(meta);
+    }
+  });
+
+  // 2. Insert compact sticky top nav bar
+  const container = document.querySelector(".container");
+  const hero = document.querySelector(".hero");
+  if (container && hero && !document.querySelector(".sp-topbar")) {
+    const nav = document.createElement("nav");
+    nav.className = "sp-topbar";
+    nav.setAttribute("aria-label", "Quick navigation");
+    nav.innerHTML = `
+      <a href="#" class="sp-brand">🎀 Sugarplum Studio</a>
+      <div class="sp-nav">
+        <a href="#productGrid">Shop</a>
+        <a href="#scoopCategoryCard">Scoop</a>
+        <a href="#orderSection">Order</a>
+        <a href="#ratingSection">Rate Us</a>
+        <a href="#querySection">Queries</a>
+      </div>
+    `;
+    container.insertBefore(nav, hero);
+  }
+
+  // 3. Sync filter count pill & add vibe tags to cards
+  const cards = document.querySelectorAll(".product-card");
+  const allPill = document.querySelector('.pill[data-filter="all"]');
+  if (allPill && cards.length) {
+    allPill.textContent = `✨ All Categories (${cards.length + 1})`;
+  }
+  const vibes = ["Bestseller", "Custom", "Gift Ready", "Cozy", "Sweet Note", "Fuzzy", "Mini Art"];
+  cards.forEach((card, i) => {
+    const h3 = card.querySelector("h3");
+    if (h3 && !card.querySelector(".sp-vibe-tag")) {
+      const tag = document.createElement("span");
+      tag.className = "sp-vibe-tag";
+      tag.textContent = vibes[i % vibes.length];
+      h3.parentNode.insertBefore(tag, h3);
+    }
+  });
+
+  // 4. Add Most Popular badge to Mega Scoop
+  const mega = document.querySelector('.scoop-tier-item[data-tier="Mega Scoop"] strong');
+  if (mega && !mega.querySelector(".sp-popular-badge")) {
+    const badge = document.createElement("span");
+    badge.className = "sp-popular-badge";
+    badge.textContent = "Most Popular";
+    mega.appendChild(badge);
+  }
+
+  // 5. Add Recent Love strip above #ratingSection
+  const ratingSection = document.getElementById("ratingSection");
+  if (ratingSection && !document.querySelector(".sp-love-strip")) {
+    const strip = document.createElement("div");
+    strip.className = "sp-love-strip";
+    strip.innerHTML = `
+      <div class="sp-love-card"><strong>⭐⭐⭐⭐⭐ Ananya</strong>"My keychain & pastel wrap looked straight out of Pinterest!"</div>
+      <div class="sp-love-card"><strong>⭐⭐⭐⭐⭐ Riya</strong>"Mega Scoop had so many cute surprises—will order again."</div>
+      <div class="sp-love-card"><strong>⭐⭐⭐⭐⭐ Meera</strong>"Super neat mandala frame and sweet packaging."</div>
+      <div class="sp-love-note">Sample pinned notes until your live reviews are featured</div>
+    `;
+    ratingSection.parentNode.insertBefore(strip, ratingSection);
+  }
+})();
+</script>
+<style>
+  /* Top scroll-progress ribbon */
+  .sp-progress-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 214, 231, 0.45);
+    z-index: 60;
+  }
+  .sp-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff9ec7, #e05d94, #c59bff);
+    transition: width 0.12s ease-out;
+  }
+
+  /* Clean focus ring for inputs & buttons */
+  .container :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #e05d94;
+    outline-offset: 2px;
+  }
+
+  /* Subtle floating Back-to-Top button (appears after scrolling) */
+  .sp-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 78px;
+    z-index: 48;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    background: rgba(255, 253, 253, 0.96);
+    color: var(--accent-dark);
+    border: 2px solid #ffd6e7;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(224, 93, 148, 0.2);
+  }
+  .sp-top-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Mini card zoom modal */
+  .sp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(58, 30, 48, 0.45);
+    backdrop-filter: blur(4px);
+  }
+  .sp-modal-backdrop.open {
+    display: flex;
+  }
+  .sp-modal-card {
+    width: 100%;
+    max-width: 360px;
+    background: #fffdfd;
+    border: 3px solid #ffd6e7;
+    border-radius: 26px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 22px 48px rgba(58, 30, 48, 0.28);
+  }
+  .sp-modal-emoji {
+    font-size: 3.2rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .sp-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+</style>
+
+<div class="sp-progress-wrap" aria-hidden="true">
+  <div class="sp-progress-bar" id="spProgressBar"></div>
+</div>
+
+<button type="button" class="sp-top-btn" id="spTopBtn" aria-label="Back to top">↑ Top</button>
+
+<div class="sp-modal-backdrop" id="spModal" role="dialog" aria-modal="true" aria-labelledby="spModalTitle">
+  <div class="sp-modal-card">
+    <div class="sp-modal-emoji" id="spModalEmoji">🎀</div>
+    <h3 id="spModalTitle" style="margin: 0 0 6px;"></h3>
+    <p id="spModalDesc" style="margin: 0; color: var(--muted); font-size: 0.92rem;"></p>
+    <div class="sp-modal-actions">
+      <button type="button" class="btn" id="spModalOrderBtn">Order This 💌</button>
+      <button type="button" class="pill" id="spModalCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function extraSugarplumPolish() {
+  const bar = document.getElementById("spProgressBar");
+  const topBtn = document.getElementById("spTopBtn");
+
+  window.addEventListener("scroll", () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (bar) bar.style.width = pct + "%";
+    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+  }, { passive: true });
+
+  if (topBtn) {
+    topBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (typeof playSound === "function") playSound("pop", 90);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Tap a card's emoji to preview & jump to order
+  const modal = document.getElementById("spModal");
+  const modalEmoji = document.getElementById("spModalEmoji");
+  const modalTitle = document.getElementById("spModalTitle");
+  const modalDesc = document.getElementById("spModalDesc");
+  const modalOrderBtn = document.getElementById("spModalOrderBtn");
+  const modalCloseBtn = document.getElementById("spModalCloseBtn");
+  let activeTrigger = null;
+
+  document.querySelectorAll(".product-card .card-emoji").forEach((emojiEl) => {
+    emojiEl.style.cursor = "zoom-in";
+    emojiEl.title = "Tap to preview";
+    emojiEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const card = emojiEl.closest(".product-card");
+      if (!card || !modal) return;
+      if (typeof playSound === "function") playSound("pop", 140);
+      modalEmoji.textContent = emojiEl.textContent.trim();
+      modalTitle.textContent = card.querySelector("h3")?.textContent || "Handmade Item";
+      modalDesc.textContent = card.querySelector("p")?.textContent || "Customized pastel piece.";
+      activeTrigger = card.querySelector(".order-trigger");
+      modal.classList.add("open");
+    });
+  });
+
+  modalCloseBtn?.addEventListener("click", () => modal.classList.remove("open"));
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+  modalOrderBtn?.addEventListener("click", () => {
+    modal.classList.remove("open");
+    activeTrigger?.click();
+  });
+})();
+</script>
+<script>
+(function finalOrderUXPolish() {
+  const orderSection = document.getElementById("orderSection");
+  const orderForm = document.getElementById("orderForm");
+  const pincodeInput = document.getElementById("pincodeInput");
+  const categorySelect = document.getElementById("categorySelect");
+  const productSelect = document.getElementById("productSelect");
+
+  // 1. 3-step mini guide above the order form
+  if (orderSection && orderForm && !document.getElementById("spStepsStrip")) {
+    const steps = document.createElement("div");
+    steps.id = "spStepsStrip";
+    steps.style.cssText =
+      "display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 16px;text-align:center;";
+    steps.innerHTML = `
+      <div style="background:#fff5f9;border-radius:14px;padding:10px;font-size:0.84rem;font-weight:700;">1. Choose item &amp; vibe</div>
+      <div style="background:#f6efff;border-radius:14px;padding:10px;font-size:0.84rem;font-weight:700;">2. Add address &amp; notes</div>
+      <div style="background:#eefaf5;border-radius:14px;padding:10px;font-size:0.84rem;font-weight:700;">3. Get email confirmation</div>
+    `;
+    orderForm.parentNode.insertBefore(steps, orderForm);
+  }
+
+  // 2. PIN code digit-only helper + Clear Item button
+  if (pincodeInput) {
+    pincodeInput.setAttribute("inputmode", "numeric");
+    pincodeInput.setAttribute("maxlength", "6");
+    pincodeInput.addEventListener("input", () => {
+      pincodeInput.value = pincodeInput.value.replace(/\D/g, "").slice(0, 6);
+    });
+  }
+
+  if (productSelect && categorySelect && !document.getElementById("spClearItemBtn")) {
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.id = "spClearItemBtn";
+    clearBtn.textContent = "Reset item";
+    clearBtn.style.cssText =
+      "margin-top:6px;background:none;border:none;color:var(--accent-dark);font-weight:700;font-size:0.8rem;cursor:pointer;padding:0;";
+    clearBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      categorySelect.value = "";
+      categorySelect.dispatchEvent(new Event("change"));
+    });
+    productSelect.parentNode.appendChild(clearBtn);
+  }
+
+  // 3. Respect reduced-motion preferences on touch sparkles
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const style = document.createElement("style");
+    style.textContent = ".touch-sparkle{display:none!important;}";
+    document.head.appendChild(style);
+  }
+})();
+</script>
+<script>
+(function addReceiptCopyButton() {
+  const receiptIds = ["orderReceipt", "ratingReceipt", "queryReceipt"];
+  const observer = new MutationObserver(() => {
+    receiptIds.forEach((id) => {
+      const box = document.getElementById(id);
+      if (!box || box.classList.contains("hidden") || box.querySelector(".sp-copy-receipt")) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill sp-copy-receipt";
+      btn.textContent = "Copy Receipt";
+      btn.style.marginTop = "10px";
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const text = box.innerText.replace(/Copy Receipt|Copied! ✓/g, "").trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied! ✓";
+        } catch (_) {
+          btn.textContent = "Select text to copy";
+        }
+        setTimeout(() => { btn.textContent = "Copy Receipt"; }, 2000);
+      });
+      box.appendChild(btn);
+    });
+  });
+
+  observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+<div style="background:#fff5f9;border:2px solid #ffd6e7;border-radius:16px;padding:12px 16px;margin:0 0 14px;font-weight:700;color:#ba3f73;text-align:center;">
+  ⏳ Out-of-state orders: Please order at least <strong>20 days before</strong> you need it — every Sugarplum Studio piece is handmade to order &amp; interstate shipping takes extra time.
+</div>
+<!-- Important Order & Payment Notes -->
+<div id="spImportantNotes" style="
+  background: #fff5f9;
+  border: 2px solid #ffd6e7;
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+  color: #5c2d42;
+  font-size: 0.9rem;
+">
+  <strong style="display: block; color: #ba3f73; margin-bottom: 6px;">📌 Important Order Notes</strong>
+  <ul style="margin: 0; padding-left: 18px; line-height: 1.55;">
+    <li><strong>No COD:</strong> Cash on Delivery is not available; all orders require advance payment.</li>
+    <li><strong>Payment receipt rule:</strong> Your order will be accepted only after we receive and verify your advance payment receipt.</li>
+    <li><strong>Out-of-state orders (outside Jharkhand):</strong> Please place your order at least <strong>20 days before</strong> your needed-by date to cover interstate transit and delays.</li>
+    <li><strong>In-state orders (Jharkhand):</strong> Usually need less shipping buffer, though custom pieces still take making time.</li>
+    <li><strong>Handmade &amp; curing time:</strong> Keychains, framed mandalas, sculpted clay items, hampers, and Scoops are crafted to order.</li>
+    <li><strong>Confirmations &amp; queries:</strong> Multi-item or urgent out-of-state orders may need confirmation via <strong>Rashikadesginer123@gmail.com</strong>.</li>
+  </ul>
+</div>
 
 </body>
 </html>
