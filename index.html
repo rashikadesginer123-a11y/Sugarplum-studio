@@ -1741,6 +1741,190 @@
     <li><strong>Confirmations &amp; queries:</strong> Multi-item or urgent out-of-state orders may need confirmation via <strong>Rashikadesginer123@gmail.com</strong>.</li>
   </ul>
 </div>
+<!-- Exam Break Auto-Close Script -->
+<style>
+  .sp-exam-banner {
+    background: #fff5f9;
+    border: 2px solid #ffb8d6;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin: 0 0 16px;
+    color: #5c2d42;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(224, 93, 148, 0.14);
+  }
+  .sp-exam-banner strong {
+    display: block;
+    color: #ba3f73;
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+  .sp-order-locked {
+    opacity: 0.55;
+    pointer-events: none;
+    filter: grayscale(0.25);
+  }
+</style>
+
+<script>
+(function initSugarplumExamBreak() {
+  const now = new Date();
+  const month = now.getMonth() + 1; // 1 = Jan, 2 = Feb, 9 = Sep
+  const day = now.getDate();
+
+  const isJanSecondHalf = month === 1 && day >= 16;
+  const isFebruary = month === 2;
+  const isSeptember = month === 9;
+  const isExamClosed = isJanSecondHalf || isFebruary || isSeptember;
+
+  if (!isExamClosed) return;
+
+  const orderSection = document.getElementById("orderSection");
+  const orderForm = document.getElementById("orderForm");
+
+  if (orderSection && !document.getElementById("spExamBanner")) {
+    const banner = document.createElement("div");
+    banner.id = "spExamBanner";
+    banner.className = "sp-exam-banner";
+    banner.innerHTML = `
+      <strong>📚 Sugarplum Studio is on Exam Break</strong>
+      <p style="margin: 0 0 6px; font-size: 0.92rem;">
+        New orders are paused from <strong>mid-January through February</strong> and during <strong>September</strong>.
+      </p>
+      <p style="margin: 0; font-size: 0.85rem; color: var(--muted);">
+        You can still browse items or send non-urgent queries to <strong>Rashikadesginer123@gmail.com</strong>.
+      </p>
+    `;
+
+    if (orderForm) {
+      orderForm.parentNode.insertBefore(banner, orderForm);
+      orderForm.classList.add("sp-order-locked");
+      orderForm.querySelectorAll("input, select, textarea, button").forEach((el) => {
+        el.disabled = true;
+      });
+    } else {
+      orderSection.prepend(banner);
+    }
+  }
+
+  document.querySelectorAll(".order-trigger").forEach((btn) => {
+    btn.disabled = true;
+    btn.textContent = "Paused (Exams)";
+  });
+
+  if (typeof guiderSay === "function") {
+    guiderSay("Plum is studying for exams right now! Orders reopen after the break 📚🎀");
+  }
+})();
+</script>
+<style>
+  /* Subtle pastel mesh backdrop */
+  body {
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(255, 182, 213, 0.35), transparent 36%),
+      radial-gradient(circle at 88% 22%, rgba(206, 179, 255, 0.32), transparent 40%);
+    background-attachment: fixed;
+  }
+
+  /* Section heading accent bar */
+  .order-box h2::after {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff9ec7, #c59bff);
+  }
+
+  /* Active top-nav pill */
+  .sp-nav a.is-active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* Softer form spacing & focus tint */
+  #orderForm,
+  #ratingForm,
+  #queryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .order-box :is(input, select, textarea):focus {
+    border-color: #e05d94;
+    box-shadow: 0 0 0 4px rgba(224, 93, 148, 0.14);
+  }
+</style>
+
+<script>
+(function highlightActiveNavLink() {
+  const links = Array.from(document.querySelectorAll(".sp-nav a[href^='#']"));
+  const sections = links
+    .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
+    .filter((item) => item.el);
+
+  if (!sections.length) return;
+
+  const updateActive = () => {
+    const offset = window.scrollY + 140;
+    let current = sections[0].link;
+    sections.forEach(({ link, el }) => {
+      if (el.offsetTop <= offset) current = link;
+    });
+    links.forEach((a) => a.classList.toggle("is-active", a === current));
+  };
+
+  window.addEventListener("scroll", updateActive, { passive: true });
+  updateActive();
+})();
+</script>
+<style>
+  /* Polaroid-style frame for future real product photos */
+  .product-card .card-emoji img {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 14px rgba(58, 30, 48, 0.12);
+    display: block;
+  }
+
+  /* Hero availability status chip */
+  .sp-status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #eefaf5;
+    color: #1f6f54;
+    border: 1.5px solid #bfead8;
+  }
+  .sp-status-chip.is-paused {
+    background: #fff0f6;
+    color: #ba3f73;
+    border-color: #ffb8d6;
+  }
+</style>
+
+<script>
+(function addHeroStatusChip() {
+  const hero = document.querySelector(".hero");
+  if (!hero || document.getElementById("spStatusChip")) return;
+
+  const isPaused = Boolean(document.getElementById("spExamBanner"));
+  const chip = document.createElement("div");
+  chip.id = "spStatusChip";
+  chip.className = "sp-status-chip" + (isPaused ? " is-paused" : "");
+  chip.textContent = isPaused ? "📚 Exam Break • Orders Paused" : "✨ Open for Advance Orders";
+  hero.appendChild(chip);
+})();
+</script>
 
 </body>
 </html>
