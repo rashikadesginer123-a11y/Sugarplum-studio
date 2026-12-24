@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugarplum Studio | little things, made with love ♡</title>
+  <style>
+    :root {
+      --pink: #ffd6e7; --blue: #dceeff; --yellow: #fff3c4;
+      --lavender: #e7dcff; --mint: #d8f5e5; --peach: #ffe5d4;
+      --cream: #fffdfd; --ink: #3c2a42; --muted: #6c5874;
+      --accent: #d95d8f; --accent-dark: #b64373;
+      --shadow: 0 10px 26px rgba(60, 42, 66, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: 'Quicksand', sans-serif; color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, var(--pink) 0%, transparent 35%),
+        radial-gradient(circle at 90% 15%, var(--blue) 0%, transparent 35%),
+        radial-gradient(circle at 15% 65%, var(--mint) 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, var(--lavender) 0%, transparent 40%), var(--peach);
+      line-height: 1.55;
+    }
+    h1, h2, h3 { font-family: 'Fredoka', sans-serif; margin: 0 0 8px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: rgba(255, 253, 253, 0.88); backdrop-filter: blur(8px);
+      padding: 12px 20px; border-radius: 999px; box-shadow: var(--shadow);
+      position: sticky; top: 10px; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+    .logo-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      display: grid; place-items: center; font-size: 1.2rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .closure-banner {
+      display: none; margin-top: 16px; background: var(--yellow);
+      border: 2px dashed #e2bd56; border-radius: 22px; padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+    .closure-pill {
+      display: inline-block; background: #ffe0b2; color: #7a4600;
+      font-weight: 700; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--pink), var(--lavender) 52%, var(--blue));
+      border-radius: 30px; padding: 34px 26px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .sticker-row { font-size: 1.35rem; letter-spacing: 6px; margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: #6f2f53; }
+    .tagline { font-size: 1.15rem; font-weight: 700; color: #7d3e61; margin: 4px 0 8px; }
+    .sub-tagline { color: var(--muted); max-width: 560px; margin: 0 auto 20px; font-weight: 600; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff;
+      text-decoration: none; border: none; cursor: pointer;
+      padding: 12px 24px; border-radius: 999px; font-family: 'Fredoka', sans-serif;
+      font-size: 1rem; box-shadow: 0 6px 16px rgba(217, 93, 143, 0.3);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); background: var(--accent-dark); }
+    .btn:disabled { background: #b8aab9; cursor: not-allowed; box-shadow: none; }
+    section { margin-top: 34px; }
+    .section-head { text-align: center; margin-bottom: 18px; }
+    .section-head h2 { font-size: 1.75rem; color: #5b2b4a; }
+    .section-head p { color: var(--muted); margin: 0; font-weight: 600; }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .pill {
+      border: 2px solid transparent; background: var(--cream); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+    .pill.active { background: var(--pink); border-color: var(--accent); color: #6f2f53; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--cream); border-radius: 24px; padding: 16px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+    .card-img {
+      width: 100%; height: 175px; border-radius: 18px; object-fit: cover;
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      display: grid; place-items: center; font-size: 2.5rem; margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .b-mint { background: var(--mint); color: #1f5c3d; }
+    .b-yellow { background: var(--yellow); color: #6e5200; }
+    .b-lav { background: var(--lavender); color: #4a2e7a; }
+    .b-pink { background: var(--pink); color: #7a264b; }
+    .card ul { padding-left: 18px; margin: 8px 0 12px; font-size: 0.92rem; color: var(--muted); }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 8px 0 12px; }
+    .mini-table td { padding: 4px 6px; border-bottom: 1px dashed #ebd9ef; }
+    .mini-table td:last-child { text-align: right; font-weight: 700; }
+    .card-btn {
+      width: 100%; padding: 10px; border-radius: 14px; border: none;
+      background: var(--lavender); color: var(--ink); font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem; cursor: pointer;
+    }
+    .card-btn:hover:not(:disabled) { background: var(--pink); }
+    .scoop-box {
+      background: linear-gradient(135deg, var(--yellow), var(--peach));
+      border-radius: 26px; padding: 22px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    }
+    .scoop-tier { background: var(--cream); border-radius: 18px; padding: 16px; text-align: center; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .info-card { background: var(--cream); border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+    .info-card ol, .info-card ul { padding-left: 18px; margin: 8px 0 0; }
+    .order-wrap {
+      background: var(--cream); border-radius: 28px; padding: 24px;
+      box-shadow: var(--shadow); max-width: 720px; margin: 0 auto;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    label { display: flex; flex-direction: column; gap: 5px; font-weight: 700; font-size: 0.92rem; }
+    input, select, textarea {
+      padding: 11px 13px; border-radius: 14px; border: 1.5px solid #e5d2ec;
+      font-family: inherit; font-size: 0.95rem; background: #fff; color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .hidden { display: none !important; }
+    .rule-note {
+      background: var(--blue); border-radius: 16px; padding: 12px 14px;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .status-msg { margin-top: 12px; font-weight: 700; text-align: center; }
+    footer {
+      text-align: center; padding: 28px 16px 40px; color: var(--muted);
+      font-weight: 600; font-size: 0.9rem;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .topbar { border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar">
+      <a href="#home" class="brand">
+        <span class="logo-badge">🎀</span>
+        <span>Sugarplum Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#lucky-scoop">Lucky Scoop</a>
+        <a href="#how-to-order">How to Order</a>
+        <a href="#order">Order Form</a>
+        <a href="#about">About & Contact</a>
+      </div>
+    </nav>
+    <div id="closureBanner" class="closure-banner" role="alert">
+      <span class="closure-pill">📚 Examination Break • Closed</span>
+      <p style="margin:0; font-weight:700;">
+        Sugarplum Studio is temporarily closed during February and September due to examination commitments. We are not accepting orders or making deliveries during these months. Thank you for understanding! 🎀
+      </p>
+    </div>
+    <header id="home" class="hero">
+      <div class="sticker-row">🎀 🦋 🍓 🌸 💖 ⭐ ☁️ 🧸 🍒 🧁 🐰 ✨</div>
+      <h1>Sugarplum Studio</h1>
+      <p class="tagline">little things, made with love ♡</p>
+      <p class="sub-tagline">A cute little world of handmade happiness ✨ Pastel crafts, keychains, framed mandalas, greeting cards & surprise scoops.</p>
+      <a href="#products" class="btn">Shop Now 🍓</a>
+    </header>
+    <section id="products">
+      <div class="section-head">
+        <h2>🌸 Handmade Products & Categories 🌸</h2>
+        <p>Every item shown is an achievable handmade design—no misleading inspiration pictures.</p>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="pill active" data-filter="all">✨ All Categories (8)</button>
+        <button class="pill" data-filter="Keychains">🎀 Keychains</button>
+        <button class="pill" data-filter="Framed Mandala Arts">🪷 Framed Mandalas</button>
+        <button class="pill" data-filter="Gift Hampers">🎁 Gift Hampers</button>
+        <button class="pill" data-filter="Room Décor">☁️ Room Décor</button>
+        <button class="pill" data-filter="Greeting Cards">💌 Greeting Cards</button>
+        <button class="pill" data-filter="Pipe Cleaner Crafts">🦋 Pipe Cleaner Crafts</button>
+        <button class="pill" data-filter="Clay Arts">🧁 Clay Arts</button>
+        <button class="pill" data-filter="Lucky Scoop Collection">🍓 Lucky Scoop</button>
+      </div>
+      <div class="grid" id="productGrid">
+        <article class="card" data-category="Keychains">
+          <div>
+            <img class="card-img" src="assets/keychains.jpg" alt="Handmade Keychains" onerror="this.outerHTML='<div class=\'card-img\'>🎀</div>'">
+            <span class="badge b-mint">₹100 each</span>
+            <h3>1. Keychains</h3>
+            <ul><li>Beautiful handmade keychains.</li><li>Select from available keychain designs.</li><li>Optional recipient name for gifts.</li></ul>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Keychains">Order Keychain 🎀</button>
+        </article>
+        <article class="card" data-category="Framed Mandala Arts">
+          <div>
+            <img class="card-img" src="assets/mandala.jpg" alt="Framed Mandala Arts" onerror="this.outerHTML='<div class=\'card-img\'>🪷</div>'">
+            <span class="badge b-yellow">Owner decides price</span>
+            <h3>2. Framed Mandala Arts</h3>
+            <ul><li>Detailed mandala artwork in frames.</li><li>Photographs of actual achievable designs.</li><li>Final price confirmed after request.</li></ul>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Framed Mandala Arts">Request Mandala ✨</button>
+        </article>
+        <article class="card" data-category="Gift Hampers">
+          <div>
+            <img class="card-img" src="assets/hampers.jpg" alt="Gift Hampers" onerror="this.outerHTML='<div class=\'card-img\'>🎁</div>'">
+            <span class="badge b-yellow">Owner decides price</span>
+            <h3>3. Gift Hampers</h3>
+            <ul><li>Birthday hampers & Festival hampers.</li><li>Optional recipient name included.</li><li>Final price confirmed by owner.</li></ul>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Gift Hampers">Request Hamper 🎁</button>
+        </article>
+        <article class="card" data-category="Room Décor">
+          <div>
+            <img class="card-img" src="assets/room-decor.jpg" alt="Room Décor" onerror="this.outerHTML='<div class=\'card-img\'>🌸</div>'">
+            <span class="badge b-lav">Colour choice only</span>
+            <h3>4. Room Décor</h3>
+            <ul><li>Handmade room decorations.</li><li>Customer chooses colour only.</li><li>No open-ended design selection.</li></ul>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Room Décor">Order Room Décor 🌸</button>
+        </article>
+        <article class="card" data-category="Greeting Cards">
+          <div>
+            <img class="card-img" src="assets/greeting-cards.jpg" alt="Greeting Cards" onerror="this.outerHTML='<div class=\'card-img\'>💌</div>'">
+            <span class="badge b-pink">₹60 – ₹160 by occasion</span>
+            <h3>5. Greeting Cards</h3>
+            <table class="mini-table">
+              <tr><td>Diwali / Rakhi / Teachers' Day / Birthday</td><td>₹120</td></tr>
+              <tr><td>Holi</td><td>₹130</td></tr>
+              <tr><td>Durga Puja / Janmashtami</td><td>₹60</td></tr>
+              <tr><td>Chhath Puja</td><td>₹80</td></tr>
+              <tr><td>Ganesh Chaturthi</td><td>₹99</td></tr>
+              <tr><td>Friendship Day</td><td>₹160</td></tr>
+              <tr><td>Merry Christmas</td><td>₹140</td></tr>
+              <tr><td>Children's Day</td><td>₹100</td></tr>
+            </table>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Greeting Cards">Order Greeting Card 💌</button>
+        </article>
+        <article class="card" data-category="Pipe Cleaner Crafts">
+          <div>
+            <img class="card-img" src="assets/pipe-cleaner.jpg" alt="Pipe Cleaner Crafts" onerror="this.outerHTML='<div class=\'card-img\'>🦋</div>'">
+            <span class="badge b-yellow">Owner decides price</span>
+            <h3>6. Pipe Cleaner Crafts</h3>
+            <p style="font-size:0.88rem; margin:4px 0; font-weight:700;">Only these four designs:</p>
+            <ul><li>Cute Bag Charms</li><li>Butterfly Keychains</li><li>Flower Charms</li><li>Mini Flower Keychains</li></ul>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Pipe Cleaner Crafts">Order Pipe Cleaner Craft 🦋</button>
+        </article>
+        <article class="card" data-category="Clay Arts">
+          <div>
+            <img class="card-img" src="assets/clay-arts.jpg" alt="Clay Arts" onerror="this.outerHTML='<div class=\'card-img\'>🧁</div>'">
+            <span class="badge b-lav">Colour choice only • Owner sets price</span>
+            <h3>7. Clay Arts</h3>
+            <ul><li>Handmade clay products.</li><li>Customer chooses colour only.</li><li>Owner confirms final price.</li></ul>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Clay Arts">Order Clay Art 🧁</button>
+        </article>
+        <article class="card" data-category="Lucky Scoop Collection">
+          <div>
+            <img class="card-img" src="assets/lucky-scoop.jpg" alt="Lucky Scoop Collection" onerror="this.outerHTML='<div class=\'card-img\'>🍓</div>'">
+            <span class="badge b-mint">Small ₹199 • Normal ₹299 • Mega ₹399</span>
+            <h3>8. Lucky Scoop Collection</h3>
+            <ul><li>A separate surprise collection of handmade items.</li><li>Pick Small, Normal, or Mega scoop size.</li></ul>
+          </div>
+          <button class="card-btn order-trigger" data-cat="Lucky Scoop Collection">Order Lucky Scoop 🍓</button>
+        </article>
+      </div>
+    </section>
+    <section id="lucky-scoop">
+      <div class="section-head">
+        <h2>🍓 Lucky Scoop Collection 🍓</h2>
+        <p>A separate surprise collection of handmade goodies packed with love ♡</p>
+      </div>
+      <div class="scoop-box">
+        <div class="scoop-tier">
+          <h3>Small Scoop ⭐</h3>
+          <p class="badge b-pink">₹199</p>
+          <p>A sweet starter scoop of surprise handmade items.</p>
+          <button class="card-btn order-trigger" data-cat="Lucky Scoop Collection" data-prod="Small Scoop (₹199)">Select Small</button>
+        </div>
+        <div class="scoop-tier">
+          <h3>Normal Scoop 💖</h3>
+          <p class="badge b-lav">₹299</p>
+          <p>Our classic surprise handmade scoop mix.</p>
+          <button class="card-btn order-trigger" data-cat="Lucky Scoop Collection" data-prod="Normal Scoop (₹299)">Select Normal</button>
+        </div>
+        <div class="scoop-tier">
+          <h3>Mega Scoop 👑</h3>
+          <p class="badge b-mint">₹399</p>
+          <p>Extra-generous surprise scoop packed with crafts.</p>
+          <button class="card-btn order-trigger" data-cat="Lucky Scoop Collection" data-prod="Mega Scoop (₹399)">Select Mega</button>
+        </div>
+      </div>
+    </section>
+    <section id="how-to-order">
+      <div class="section-head">
+        <h2>🧸 How Ordering, Payment & Delivery Work 🧸</h2>
+        <p>Clear, parent-supervised ordering for every handmade parcel</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>1. Order & Payment Rules</h3>
+          <ol>
+            <li>Submit an order request using the form below (listed items only—no open-ended custom orders).</li>
+            <li>The owner checks availability and confirms the final product price plus courier charge.</li>
+            <li><strong>100% advance payment only (No COD).</strong></li>
+            <li>Parent manages payment arrangements and verifies payment inside the actual UPI app (screenshots alone are not accepted).</li>
+            <li>Production begins only after payment is verified.</li>
+          </ol>
+        </div>
+        <div class="info-card">
+          <h3>2. Courier Delivery Process</h3>
+          <ul>
+            <li>Orders are shipped via courier delivery (booked by parent).</li>
+            <li>Courier charges depend on parcel weight, size, destination PIN code, and courier company (no fixed invented fee).</li>
+            <li>Once packed and picked up, your Tracking/AWB number and estimated arrival update are shared manually.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="order">
+      <div class="section-head">
+        <h2>✨ Place an Order Request ✨</h2>
+        <p>All customer details remain private and are reviewed by the owner and parent.</p>
+      </div>
+      <div class="order-wrap">
+        <form id="orderForm" class="form-grid">
+          <label>Full name *<input type="text" name="full_name" required placeholder="Your full name" /></label>
+          <label>Phone number *<input type="tel" name="phone" required placeholder="10-digit mobile number" /></label>
+          <label>Email address *<input type="email" name="email" required placeholder="you@example.com" /></label>
+          <label>PIN code *<input type="text" name="pin_code" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN code" /></label>
+          <label class="full">Complete delivery address *<textarea name="delivery_address" rows="2" required placeholder="House/Flat no., Street, Area, City, State"></textarea></label>
+          <label>Product category *
+            <select id="categorySelect" name="product_category" required>
+              <option value="">-- Choose a category --</option>
+              <option value="Keychains">1. Keychains (₹100 each)</option>
+              <option value="Framed Mandala Arts">2. Framed Mandala Arts</option>
+              <option value="Gift Hampers">3. Gift Hampers</option>
+              <option value="Room Décor">4. Room Décor</option>
+              <option value="Greeting Cards">5. Greeting Cards</option>
+              <option value="Pipe Cleaner Crafts">6. Pipe Cleaner Crafts</option>
+              <option value="Clay Arts">7. Clay Arts</option>
+              <option value="Lucky Scoop Collection">8. Lucky Scoop Collection</option>
+            </select>
+          </label>
+          <label>Product selection *
+            <select id="productSelect" name="product_selection" required>
+            <option value="">-- Select category first --</option>
+          </select>
+          </label>
+
+          <label>Quantity *
+            <input type="number" name="quantity" min="1" value="1" required />
+          </label>
+
+          <!-- Conditional: Colour (Room Décor & Clay Arts) -->
+          <label id="colourField" class="hidden">Colour selection *
+            <input type="text" id="colourInput" name="colour_selection" placeholder="e.g. Pastel Pink, Lavender, Mint" />
+          </label>
+
+          <!-- Conditional: Occasion (Greeting Cards) -->
+          <label id="occasionField" class="hidden">Occasion *
+            <select id="occasionInput" name="occasion">
+              <option value="">-- Select occasion --</option>
+              <option value="Diwali (₹120)">Diwali — ₹120</option>
+              <option value="Holi (₹130)">Holi — ₹130</option>
+              <option value="Rakhi (₹120)">Rakhi — ₹120</option>
+              <option value="Durga Puja (₹60)">Durga Puja — ₹60</option>
+              <option value="Chhath Puja (₹80)">Chhath Puja — ₹80</option>
+              <option value="Ganesh Chaturthi (₹99)">Ganesh Chaturthi — ₹99</option>
+              <option value="Janmashtami (₹60)">Janmashtami — ₹60</option>
+              <option value="Friendship Day (₹160)">Friendship Day — ₹160</option>
+              <option value="Merry Christmas (₹140)">Merry Christmas — ₹140</option>
+              <option value="Teachers' Day (₹120)">Teachers' Day — ₹120</option>
+              <option value="Children's Day (₹100)">Children's Day — ₹100</option>
+              <option value="Birthday (₹120)">Birthday — ₹120</option>
+            </select>
+          </label>
+
+          <!-- Conditional: Optional Recipient Name (Keychains & Gift Hampers) -->
+          <label id="recipientField" class="hidden">Recipient name (optional)
+            <input type="text" name="recipient_name" placeholder="Optional gift recipient name" />
+          </label>
+
+          <div class="rule-note full">
+            🎀 <strong>Important:</strong> No COD. 100% advance payment after owner confirms availability, final price, and courier charge. Payment is verified by a parent inside the UPI app.
+          </div>
+
+          <label class="full" style="flex-direction:row; align-items:center; gap:10px; font-weight:600;">
+            <input type="checkbox" required style="width:18px; height:18px;" />
+            I understand this is an order request and requires 100% advance payment after confirmation.
+          </label>
+
+          <div class="full">
+            <button type="submit" id="submitBtn" class="btn" style="width:100%;">Submit Order Request 💌</button>
+
+          </div>
+        </form>
+        <p id="formStatus" class="status-msg"></p>
+      </div>
+    </section>
+
+    <!-- About & Contact -->
+    <section id="about">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>🌸 About Sugarplum Studio</h3>
+          <p>
+            Sugarplum Studio creates pastel, dreamy handmade crafts—from keychains and pipe cleaner charms to framed mandala art, clay pieces, greeting cards, hampers, and Lucky Scoops. Every piece is crafted by hand with love ♡.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>☁️ Contact & Parent Supervision</h3>
+          <p>
+            All order inquiries, payment verifications, and courier bookings are supervised by a parent for customer safety and privacy. Submit an order request above to receive availability and final—
+          price confirmation via email/phone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      🎀 Sugarplum Studio • little things, made with love ♡ • Closed in February & September for exams 🎀
+    </footer>
+  </div>
+
+  <script>
+    const MANUAL_CLOSURE = false;
+    const FORM_ENDPOINT = "PASTE_YOUR_FORMSPREE_URL_HERE";
+
+    const currentMonth = new Date().getMonth() + 1;
+    const isClosed = MANUAL_CLOSURE || currentMonth === 2 || currentMonth === 9;
+    if (isClosed) {
+      document.getElementById("closureBanner").style.display = "block";
+      document.querySelectorAll("#orderForm input, #orderForm select, #orderForm textarea, #submitBtn, .order-trigger")
+        .forEach(el => { el.disabled = true; });
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll("#productGrid .card").forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+        });
+      });
+    });
+
+    const catalogOptions = {
+      "Keychains": ["Available Keychain Design (₹100)"],
+      "Framed Mandala Arts": ["Achievable Framed Mandala Design (Owner confirms price)"],
+      "Gift Hampers": ["Birthday Hamper (Owner confirms price)", "Festival Hamper (Owner confirms price)"],
+      "Room Décor": ["Handmade Room Décor (Colour choice only)"],
+      "Greeting Cards": ["Occasion Greeting Card (See occasion price)"],
+      "Pipe Cleaner Crafts": [
+        "Cute Bag Charms (Owner confirms price)",
+        "Butterfly Keychains (Owner confirms price)",
+        "Flower Charms (Owner confirms price)",
+        "Mini Flower Keychains (Owner confirms price)"
+      ],
+      "Clay Arts": ["Handmade Clay Art (Colour choice only • Owner confirms price)"],
+      "Lucky Scoop Collection": ["Small Scoop (₹199)", "Normal Scoop (₹299)", "Mega Scoop (₹399)"]
+    };
+
+    const categorySelect = document.getElementById("categorySelect");
+    const productSelect = document.getElementById("productSelect");
+    const colourField = document.getElementById("colourField");
+    const colourInput = document.getElementById("colourInput");
+    const occasionField = document.getElementById("occasionField");
+    const occasionInput = document.getElementById("occasionInput");
+    const recipientField = document.getElementById("recipientField");
+
+    function updateFormFields(selectedCategory, preselectProduct = "") {
+      const items = catalogOptions[selectedCategory] || [];
+      productSelect.innerHTML = items.length
+        ? items.map(item => `<option value="${item}">${item}</option>`).join("")
+        : '<option value="">-- Select category first --</option>';
+
+      if (preselectProduct) productSelect.value = preselectProduct;
+
+      const needsColour = selectedCategory === "Room Décor" || selectedCategory === "Clay Arts";
+      colourField.classList.toggle("hidden", !needsColour);
+      colourInput.required = needsColour;
+
+      const needsOccasion = selectedCategory === "Greeting Cards";
+      occasionField.classList.toggle("hidden", !needsOccasion);
+      occasionInput.required = needsOccasion;
+
+      const allowsRecipient = selectedCategory === "Keychains" || selectedCategory === "Gift Hampers";
+      recipientField.classList.toggle("hidden", !allowsRecipient);
+    }
+
+    categorySelect.addEventListener("change", () => updateFormFields(categorySelect.value));
+
+    document.querySelectorAll(".order-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (isClosed) return;
+        const cat = btn.dataset.cat;
+        const prod = btn.dataset.prod || "";
+        categorySelect.value = cat;
+        updateFormFields(cat, prod);
+        document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const orderForm = document.getElementById("orderForm");
+    const formStatus = document.getElementById("formStatus");
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isClosed) return;
+
+      if (!FORM_ENDPOINT || FORM_ENDPOINT === "PASTE_YOUR_FORMSPREE_URL_HERE") {
+        formStatus.style.color = "#b64373";
+        formStatus.textContent = "⚠️ Form endpoint is not configured. Please paste your Formspree URL in the code.";
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(orderForm).entries());
+      formStatus.style.color = "#3c2a42";
+      formStatus.textContent = "Sending order request... ✨";
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          orderForm.reset();
+          updateFormFields("");
+          formStatus.style.color = "#1f5c3d";
+          formStatus.textContent = "🎀 Order request submitted! The owner will check availability and send the final price + courier charge.";
+        } else {
+          throw new Error("Submission failed");
+        }
+      } catch (err) {
+        formStatus.style.color = "#b64373";
+        formStatus.textContent = "Could not send order right now. Please check the backend connection and try again.";
+      }
+    });
+  </script>
+</body>
+</html>
