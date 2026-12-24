@@ -438,100 +438,138 @@
     receipt.scrollIntoView({ behavior: "smooth" });
   });
 </script>
-<button id="musicToggle" type="button" class="music-btn" aria-label="Toggle cute background music">
-  🎵 Music: Off
-</button>
-
-<style>
-  .music-btn {
-    position: fixed;
-    bottom: 18px;
-    right: 18px;
-    z-index: 999;
-    background: #fffdfd;
-    color: #ba3f73;
-    border: 2px solid #ffd6e7;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(224, 93, 148, 0.22);
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-  .music-btn:hover {
-    transform: scale(1.05);
-    background: #ffd6e7;
-  }
-</style>
-
 <script>
   let audioCtx = null;
-  let musicPlaying = false;
-  let melodyTimer = null;
+  let isPlaying = false;
+  let isMutedForever = false;
+  let loopTimer = null;
 
-  function initAudio() {
+  // Happy, cozy, bouncy chord progression (F major -> G major -> C major -> A minor)
+  const cozyChords = [
+    [349.23, 440.00, 523.25],
+    [392.00, 493.88, 587.33],
+    [261.63, 329.63, 392.00, 523.25],
+    [220.00, 329.63, 440.00, 523.25]
+  ];
+  let step = 0;
+
+  function ensureAudio() {
+    if (isMutedForever) return null;
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
     if (audioCtx.state === "suspended") {
       audioCtx.resume();
     }
+    return audioCtx;
   }
 
-  // Soft music-box note generator
-  function playTone(freq, duration = 0.55, volume = 0.045, type = "sine") {
-    initAudio();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  function playCozyStep() {
+    const ctx = ensureAudio();
+    if (!ctx || isMutedForever) return;
+    const now = ctx.currentTime;
+    const chord = cozyChords[Math.floor(step / 2) % cozyChords.length];
+    const isBounce = step % 2 === 1;
 
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    chord.forEach((freq, idx) => {
+      if (isBounce && idx === 0) return;
 
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = idx === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      const peakVol = isBounce ? 0.09 : 0.12;
+      const dur = isBounce ? 0.35 : 0.65;
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(peakVol, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    });
+
+    step++;
   }
 
-  // Cute sparkle chime on button clicks
-  function playSparkle() {
-    playTone(783.99, 0.25, 0.04, "triangle"); // G5
-    setTimeout(() => playTone(1046.50, 0.35, 0.035, "sine"), 75); // C6
+  // Cute bubble/chime sound on ANY tap anywhere on the page
+  const tapNotes = [587.33, 659.25, 783.99, 880.00, 1046.50];
+  let tapIndex = 0;
+
+  function playTapSound() {
+    const ctx = ensureAudio();
+    if (!ctx || isMutedForever) return;
+    const now = ctx.currentTime;
+    const baseFreq = tapNotes[tapIndex % tapNotes.length];
+    tapIndex++;
+
+    // Soft bubble pop
+    const popOsc = ctx.createOscillator();
+    const popGain = ctx.createGain();
+    popOsc.type = "sine";
+    popOsc.frequency.setValueAtTime(baseFreq * 0.7, now);
+    popOsc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.09);
+
+    popGain.gain.setValueAtTime(0.001, now);
+    popGain.gain.exponentialRampToValueAtTime(0.09, now + 0.015);
+    popGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+    popOsc.connect(popGain);
+    popGain.connect(ctx.destination);
+    popOsc.start(now);
+    popOsc.stop(now + 0.15);
+
+    // Gentle sparkle overtone
+    const chimeOsc = ctx.createOscillator();
+    const chimeGain = ctx.createGain();
+    chimeOsc.type = "triangle";
+    chimeOsc.frequency.setValueAtTime(baseFreq * 1.5, now + 0.05);
+
+    chimeGain.gain.setValueAtTime(0.001, now + 0.05);
+    chimeGain.gain.exponentialRampToValueAtTime(0.045, now + 0.07);
+    chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+    chimeOsc.connect(chimeGain);
+    chimeGain.connect(ctx.destination);
+    chimeOsc.start(now + 0.05);
+    chimeOsc.stop(now + 0.29);
   }
 
-  // Gentle pastel music box loop (C major pentatonic lullaby)
-  const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
-  let noteIndex = 0;
-
-  function toggleMusic() {
-    const btn = document.getElementById("musicToggle");
-    if (!musicPlaying) {
-      initAudio();
-      musicPlaying = true;
-      btn.textContent = "🎶 Music: On";
-      melodyTimer = setInterval(() => {
-        playTone(notes[noteIndex % notes.length], 0.9, 0.035, "sine");
-        noteIndex++;
-      }, 650);
-    } else {
-      musicPlaying = false;
-      btn.textContent = "🎵 Music: Off";
-      clearInterval(melodyTimer);
-    }
+  function startCozyMusic() {
+    if (isPlaying || isMutedForever) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    isPlaying = true;
+    playCozyStep();
+    loopTimer = setInterval(playCozyStep, 420);
   }
 
-  document.getElementById("musicToggle").addEventListener("click", toggleMusic);
+  window.addEventListener("load", () => {
+    try { startCozyMusic(); } catch (e) {}
+  });
 
-  // Add cute click chimes to all pills & buttons
-  document.querySelectorAll(".btn, .pill").forEach(el => {
-    el.addEventListener("click", playSparkle);
+  // Every tap/click anywhere starts the cozy music (if not muted) and plays a cute bubble chime
+  document.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("#musicOffBtn")) return;
+    startCozyMusic();
+    playTapSound();
+  });
+
+  const offBtn = document.getElementById("musicOffBtn");
+  offBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    isMutedForever = true;
+    isPlaying = false;
+    clearInterval(loopTimer);
+    if (audioCtx) audioCtx.close();
+    offBtn.style.display = "none";
   });
 </script>
+
 
 </body>
 </html>
