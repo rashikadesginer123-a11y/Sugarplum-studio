@@ -1622,6 +1622,35 @@
     }
   })();
 </script>
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const object = Object.fromEntries(formData.entries());
+    const json = JSON.stringify(object);
+
+    fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: json
+    })
+    .then(async (response) => {
+        let jsonR = await response.json();
+        if (response.status == 200) {
+            alert("ऑर्डर सबमिट हो गया!");
+            document.getElementById('orderForm').reset();
+        } else {
+            alert("सफलता नहीं मिली, कृपया फिर कोशिश करें।");
+        }
+    })
+    .catch(error => {
+        alert("एरर आ गया, इंटरनेट चेक करें।");
+    });
+});
+</script>
 
 
 </body>
