@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sugarplum Studio | little things, made with love ♡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ffd6e7;
+      --peach: #ffe5d4;
+      --cream: #fffdfd;
+      --lavender: #efe6ff;
+      --mint: #e3f9ee;
+      --ink: #3c2a42;
+      --muted: #6d5875;
+      --accent: #e05d94;
+      --accent-dark: #ba3f73;
+      --shadow: 0 12px 28px rgba(224, 93, 148, 0.14);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--pink), var(--peach), var(--lavender));
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Floating Background Stickers */
+    .floating-stickers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sticker {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.85;
+      filter: drop-shadow(0 6px 10px rgba(60, 42, 66, 0.12));
+      animation: floatSpin 12s ease-in-out infinite;
+    }
+    .s1  { top: 6%;  left: 4%;  animation-duration: 11s; }
+    .s2  { top: 15%; right: 6%; animation-duration: 14s; animation-delay: -2s; }
+    .s3  { top: 34%; left: 2%;  animation-duration: 16s; animation-delay: -4s; }
+    .s4  { top: 48%; right: 4%; animation-duration: 13s; animation-delay: -6s; }
+    .s5  { bottom: 18%; left: 6%; animation-duration: 15s; animation-delay: -3s; }
+    .s6  { bottom: 12%; right: 12%; animation-duration: 12s; animation-delay: -5s; }
+    .s7  { top: 72%; left: 46%; animation-duration: 18s; animation-delay: -7s; }
+    .s8  { top: 24%; left: 22%; font-size: 1.6rem; animation-duration: 15s; animation-delay: -1s; }
+    .s9  { top: 62%; left: 14%; font-size: 1.7rem; animation-duration: 17s; animation-delay: -8s; }
+    .s10 { top: 28%; right: 20%; font-size: 1.6rem; animation-duration: 14s; animation-delay: -3s; }
+    .s11 { bottom: 30%; right: 18%; font-size: 1.8rem; animation-duration: 16s; animation-delay: -6s; }
+    .s12 { top: 86%; left: 26%; font-size: 1.7rem; animation-duration: 13s; animation-delay: -4s; }
+
+    @keyframes floatSpin {
+      0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25%  { transform: translate(18px, -22px) rotate(18deg) scale(1.08); }
+      50%  { transform: translate(-12px, -38px) rotate(360deg) scale(0.96); }
+      75%  { transform: translate(-22px, -10px) rotate(190deg) scale(1.06); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    /* Touch Sparkle Pop Effect */
+    .touch-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.25rem;
+      transform: translate(-50%, -50%) scale(0.5);
+      animation: sparkleRise 0.75s ease-out forwards;
+    }
+    @keyframes sparkleRise {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+      60%  { opacity: 1; transform: translate(-50%, -140%) scale(1.2) rotate(20deg); }
+      100% { opacity: 0; transform: translate(-50%, -210%) scale(0.8) rotate(-15deg); }
+    }
+
+    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 20px; }
+    .hidden { display: none !important; }
+    .hero {
+      background: rgba(255, 253, 253, 0.92);
+      border: 2px solid #fff;
+      border-radius: 30px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.1rem); color: var(--accent-dark); }
+    .hero p { margin: 0 auto 18px; max-width: 640px; color: var(--muted); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .sticker-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    .badge { background: var(--pink); color: var(--ink); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer;
+      font-family: inherit; box-shadow: 0 6px 16px rgba(224, 93, 148, 0.28); transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-soft {
+      background: var(--lavender); color: var(--ink); border: 2px solid #dccbff;
+      box-shadow: 0 4px 12px rgba(60, 42, 66, 0.08);
+    }
+    .btn-soft:hover { background: #e3d4ff; color: var(--ink); }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0; }
+    .pill {
+      background: var(--cream); color: var(--ink); border: 2px solid var(--pink);
+      padding: 10px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; transition: 0.2s ease;
+      font-family: inherit;
+    }
+    .pill.active, .pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .product-card {
+      background: var(--cream); border-radius: 24px; padding: 22px; box-shadow: var(--shadow);
+      border: 2px solid #fff; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+    .product-card:hover { transform: translateY(-5px); }
+    .card-emoji { font-size: 2.3rem; margin-bottom: 8px; display: inline-block; animation: wiggle 4s ease-in-out infinite; }
+    @keyframes wiggle { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+    .product-card h3 { margin: 0 0 6px; color: var(--accent-dark); }
+    .product-card p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .price-note { font-size: 0.85rem; font-weight: 700; color: #8b4c6b; background: var(--mint); padding: 5px 12px; border-radius: 999px; display: inline-block; margin-bottom: 12px; }
+
+    /* Scoop Card */
+    .scoop-category-card {
+      max-width: 460px;
+      margin: 16px auto 28px;
+      background: #fffdfd;
+      border: 2px solid #ffd6e7;
+      border-radius: 22px;
+      box-shadow: 0 8px 20px rgba(224, 93, 148, 0.14);
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+    }
+    .scoop-main-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: #fff5f9;
+      border: none;
+      color: #ba3f73;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .scoop-main-btn:hover { background: #ffd6e7; }
+    .scoop-emoji { font-size: 1.3rem; }
+    .scoop-tiers {
+      padding: 12px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .scoop-tiers[hidden] { display: none; }
+    .scoop-tier-item {
+      padding: 12px 14px;
+      background: #fff9fb;
+      border: 1.5px solid #ffd6e7;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: #7a2e4d;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .scoop-tier-item:hover,
+    .scoop-tier-item.selected {
+      background: #ffe8f1;
+      border-color: #e05d94;
+      transform: scale(1.01);
+    }
+    .scoop-tier-item strong { color: #ba3f73; font-size: 0.98rem; }
+    .scoop-tier-item span { font-size: 0.85rem; }
+
+    /* Forms & Boxes */
+    .order-box {
+      background: var(--cream);
+      border-radius: 30px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #fff;
+      max-width: 780px;
+      margin: 0 auto 30px;
+    }
+    .order-box h2 { margin: 0 0 6px; text-align: center; color: var(--accent-dark); }
+    .subtitle { text-align: center; color: var(--muted); margin: 0 0 22px; font-weight: 600; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--ink); font-size: 0.92rem; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--pink);
+      background: #fff9fc; color: var(--ink); font-family: 'Quicksand', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+    .dynamic-box {
+      background: var(--lavender); border: 2px dashed #c8b2f5; padding: 16px; border-radius: 18px; margin-bottom: 16px;
+    }
+    .receipt-box {
+      margin-top: 22px; padding: 20px; border-radius: 20px; background: var(--mint);
+      border: 2px solid #9be3be; color: var(--ink);
+    }
+
+    /* Star Rating Styles */
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 8px;
+    }
+    .star-btn {
+      background: #fff5f9;
+      border: 2px solid var(--pink);
+      border-radius: 16px;
+      font-size: 1.75rem;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      filter: grayscale(70%);
+      opacity: 0.65;
+    }
+    .star-btn.active,
+    .star-btn:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      background: #ffe8f1;
+      border-color: var(--accent);
+      transform: scale(1.1);
+    }
+    .rating-label-text {
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Girl Guider Character Widget */
+    .guider-widget {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 270px;
+    }
+    .guider-bubble {
+      background: rgba(255, 253, 253, 0.97);
+      border: 2px solid #ffb8d6;
+      border-radius: 20px 20px 4px 20px;
+      padding: 11px 14px;
+      box-shadow: 0 10px 24px rgba(224, 93, 148, 0.22);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.35;
+      position: relative;
+      animation: bubblePop 0.35s ease;
+    }
+    @keyframes bubblePop {
+      0%   { opacity: 0; transform: translateY(8px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .guider-close {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px;
+    }
+    .guider-avatar-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: linear-gradient(145deg, #ffe2ef, #efe6ff);
+      box-shadow: 0 10px 22px rgba(224, 93, 148, 0.28);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: guiderBob 3s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .guider-avatar-btn:hover {
+      transform: scale(1.08);
+    }
+    @keyframes guiderBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+    .guider-tag {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-top: -12px;
+      box-shadow: 0 3px 8px rgba(224, 93, 148, 0.25);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Background Stickers -->
+<div class="floating-stickers" aria-hidden="true">
+  <div class="sticker s1">🎀</div>
+  <div class="sticker s2">🌸</div>
+  <div class="sticker s3">🦋</div>
+  <div class="sticker s4">🧁</div>
+  <div class="sticker s5">💌</div>
+  <div class="sticker s6">✨</div>
+  <div class="sticker s7">🍓</div>
+  <div class="sticker s8">☁️</div>
+  <div class="sticker s9">🍭</div>
+  <div class="sticker s10">🌷</div>
+  <div class="sticker s11">🧸</div>
+  <div class="sticker s12">💖</div>
+</div>
+
+<!-- Girl Guider Character -->
+<div class="guider-widget" id="guiderWidget">
+  <div class="guider-bubble" id="guiderBubble">
+    <button type="button" class="guider-close" id="guiderCloseBtn" aria-label="Hide tip">✕</button>
+    <span id="guiderText">Hi cutie! I'm Plum 🎀 Tap anywhere for magic sounds, or tap me for ordering tips! ✨</span>
+  </div>
+  <button type="button" class="guider-avatar-btn" id="guiderAvatarBtn" aria-label="Sugarplum Girl Guider">
+    <!-- Cute Kawaii Girl Guider SVG -->
+    <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+      <!-- Back Hair -->
+      <circle cx="50" cy="52" r="34" fill="#5c3a4d"/>
+      <path d="M18 54 C14 78, 28 90, 38 86 L34 62 Z" fill="#5c3a4d"/>
+      <path d="M82 54 C86 78, 72 90, 62 86 L66 62 Z" fill="#5c3a4d"/>
+      <!-- Dress / Collar -->
+      <path d="M28 88 C30 74, 70 74, 72 88 Z" fill="#ff9ec4"/>
+      <path d="M42 75 L50 84 L58 75 Z" fill="#ffffff"/>
+      <!-- Face -->
+      <circle cx="50" cy="52" r="24" fill="#ffe4d6"/>
+      <!-- Front Bangs -->
+      <path d="M26 48 C28 26, 72 26, 74 48 C66 38, 56 42, 50 36 C44 42, 34 38, 26 48 Z" fill="#5c3a4d"/>
+      <!-- Cute Eyes -->
+      <circle cx="41" cy="53" r="3.4" fill="#3c2a42"/>
+      <circle cx="59" cy="53" r="3.4" fill="#3c2a42"/>
+      <circle cx="42" cy="51.8" r="1.2" fill="#ffffff"/>
+      <circle cx="60" cy="51.8" r="1.2" fill="#ffffff"/>
+      <!-- Rosy Cheeks -->
+      <ellipse cx="35" cy="59" rx="4.2" ry="2.4" fill="#ff9ec4" opacity="0.75"/>
+      <ellipse cx="65" cy="59" rx="4.2" ry="2.4" fill="#ff9ec4" opacity="0.75"/>
+      <!-- Happy Smile -->
+      <path d="M45 61 Q50 66 55 61" stroke="#ba3f73" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- Pink Hair Bow -->
+      <path d="M62 26 L75 19 L72 32 Z" fill="#e05d94"/>
+      <path d="M62 26 L53 18 L51 31 Z" fill="#e05d94"/>
+      <circle cx="62" cy="26" r="3.5" fill="#ffd6e7"/>
+    </svg>
+  </button>
+  <span class="guider-tag">🎀 Plum Guide</span>
+</div>
+
+<div class="container">
+  <header class="hero">
+    <div class="sticker-strip">
+      <span class="badge">🎀 Handmade</span>
+      <span class="badge">🌸 Pastel Vibes</span>
+      <span class="badge">✨ Custom Orders</span>
+      <span class="badge">💖 Made with Love</span>
+    </div>
+    <h1>🎀 Sugarplum Studio 🎀</h1>
+    <p>little things, made with love ♡ ☁️ ✨ 🌷 🍬 🦋</p>
+    <div class="hero-actions">
+      <a href="#orderSection" class="btn">💌 Order Now</a>
+      <a href="#ratingSection" class="btn btn-soft">⭐ Rate Us</a>
+      <button type="button" id="soundToggleBtn" class="btn btn-soft" aria-pressed="true">🔊 Touch Sound: ON</button>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <button type="button" class="pill active" data-filter="all">✨ All Categories (8)</button>
+    <button type="button" class="pill" data-filter="Keychains">🎀 Keychains</button>
+    <button type="button" class="pill" data-filter="Framed Mandala Arts">🌸 Framed Mandala Arts</button>
+    <button type="button" class="pill" data-filter="Gift Hampers">🎁 Gift Hampers</button>
+    <button type="button" class="pill" data-filter="Room Décor">☁️ Room Décor</button>
+    <button type="button" class="pill" data-filter="Greeting Cards">💌 Greeting Cards</button>
+    <button type="button" class="pill" data-filter="Pipe Cleaner Crafts">🦋 Pipe Cleaner Crafts</button>
+    <button type="button" class="pill" data-filter="Clay Arts">🧁 Clay Arts</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <div class="product-card" data-category="Keychains">
+      <div>
+        <div class="card-emoji">🎀</div>
+        <h3>Cute Keychains</h3>
+        <p>Beaded, ribbon, charm &amp; initial keychains for bags and diaries. ✨🔑</p>
+      </div>
+      <div>
+        <span class="price-note">💬 Price on request</span><br>
+        <button type="button" class="btn order-trigger" data-cat="Keychains" data-prod="Cute Keychain">Order 🎀</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Framed Mandala Arts">
+      <div>
+        <div class="card-emoji">🌸</div>
+        <h3>Framed Mandala Arts</h3>
+        <p>Hand-drawn symmetrical mandala frames in pastel or classic shades. 🪷🖼️</p>
+      </div>
+      <div>
+        <span class="price-note">💬 Price on request</span><br>
+        <button type="button" class="btn order-trigger" data-cat="Framed Mandala Arts" data-prod="Framed Mandala Art">Order 🌸</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Gift Hampers">
+      <div>
+        <div class="card-emoji">🎁</div>
+        <h3>Gift Hampers</h3>
+        <p>Curated surprise boxes for birthdays, besties, and special days. 🎀🛍️</p>
+      </div>
+      <div>
+        <span class="price-note">💬 Price on request</span><br>
+        <button type="button" class="btn order-trigger" data-cat="Gift Hampers" data-prod="Custom Gift Hamper">Order 🎁</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Room Décor">
+      <div>
+        <div class="card-emoji">☁️</div>
+        <h3>Room Décor</h3>
+        <p>Cozy hangings, desk charms, and aesthetic corner pieces. 🌙🪻</p>
+      </div>
+      <div>
+        <span class="price-note">💬 Price on request</span><br>
+        <button type="button" class="btn order-trigger" data-cat="Room Décor" data-prod="Aesthetic Room Décor">Order ☁️</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Greeting Cards">
+      <div>
+        <div class="card-emoji">💌</div>
+        <h3>Greeting Cards</h3>
+        <p>Layered handmade cards with sweet notes and envelopes. 🌸✉️</p>
+      </div>
+      <div>
+        <span class="price-note">💬 Price on request</span><br>
+        <button type="button" class="btn order-trigger" data-cat="Greeting Cards" data-prod="Handmade Greeting Card">Order 💌</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Pipe Cleaner Crafts">
+      <div>
+        <div class="card-emoji">🦋</div>
+        <h3>Pipe Cleaner Crafts</h3>
+        <p>Soft fuzzy flowers, butterflies, and cute mini bouquets. 🌷🧸</p>
+      </div>
+      <div>
+        <span class="price-note">💬 Price on request</span><br>
+        <button type="button" class="btn order-trigger" data-cat="Pipe Cleaner Crafts" data-prod="Pipe Cleaner Craft">Order 🦋</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Clay Arts">
+      <div>
+        <div class="card-emoji">🧁</div>
+        <h3>Clay Arts</h3>
+        <p>Sculpted trinket dishes, charms, and mini pastel figures. 🍓🎨</p>
+      </div>
+      <div>
+        <span class="price-note">💬 Price on request</span><br>
+        <button type="button" class="btn order-trigger" data-cat="Clay Arts" data-prod="Sculpted Clay Art">Order 🧁</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9th Category: Scoop -->
+  <div class="scoop-category-card" id="scoopCategoryCard">
+    <button type="button" class="scoop-main-btn" id="scoopToggleBtn" aria-expanded="false">
+      <span class="scoop-emoji">🥄</span>
+      <span class="scoop-label">Scoop</span>
+      <span class="scoop-arrow" id="scoopArrow">▼</span>
+    </button>
+
+    <div class="scoop-tiers" id="scoopTiers" hidden>
+      <div class="scoop-tier-item" data-tier="Mini Scoop">
+        <strong>✨ Mini Scoop</strong>
+        <span>Cute starter scoop with surprise goodies</span>
+      </div>
+      <div class="scoop-tier-item" data-tier="Common Scoop">
+        <strong>🌸 Common Scoop</strong>
+        <span>Balanced mix of popular treats &amp; charms</span>
+      </div>
+      <div class="scoop-tier-item" data-tier="Mega Scoop">
+        <strong>👑 Mega Scoop</strong>
+        <span>Extra-big loaded scoop packed with favorites</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="orderSection" class="order-box">
+    <h2>💖 Place Your Order</h2>
+    <p class="subtitle">Fill in your details below — no fixed prices, everything is customized for you! ✨</p>
+    <form id="orderForm" method="POST" action="https://formspree.io/f/mpproeaw">
+      <input type="hidden" name="_subject" value="New Sugarplum Studio Order">
+      <input type="hidden" name="studio_email" value="Rashikadesginer123@gmail.com">
+      <input type="text" name="_gotcha" style="display:none;" tabindex="-1" autocomplete="off">
+
+      <div class="form-row">
+        <div class="field">
+          <label for="customerName">👤 Full Name *</label>
+          <input type="text" id="customerName" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="customerPhone">📱 Mobile / WhatsApp Number *</label>
+          <input type="tel" id="customerPhone" name="phone" placeholder="10-digit mobile number" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="customerEmail">📧 Email Address *</label>
+        <input type="email" id="customerEmail" name="email" placeholder="yourname@example.com" required>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="categorySelect">🎀 Category *</label>
+          <select id="categorySelect" name="category" required>
+            <option value="">-- Choose Category --</option>
+            <option value="Keychains">🎀 Keychains</option>
+            <option value="Framed Mandala Arts">🌸 Framed Mandala Arts</option>
+            <option value="Gift Hampers">🎁 Gift Hampers</option>
+            <option value="Room Décor">☁️ Room Décor</option>
+            <option value="Greeting Cards">💌 Greeting Cards</option>
+            <option value="Pipe Cleaner Crafts">🦋 Pipe Cleaner Crafts</option>
+            <option value="Clay Arts">🧁 Clay Arts</option>
+            <option value="Scoop">🥄 Scoop</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productSelect">✨ Item *</label>
+          <select id="productSelect" name="item" required disabled>
+            <option value="">Select category first</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dynamicFieldsContainer" class="dynamic-box hidden">
+        <div id="colourField" class="field hidden">
+          <label for="colourInput">🎨 Preferred Colours</label>
+          <input type="text" id="colourInput" name="preferred_colours" placeholder="e.g., Pastel Pink, Lavender, Peach..." disabled>
+        </div>
+        <div id="occasionField" class="field hidden">
+          <label for="occasionInput">💌 Occasion &amp; Card Message</label>
+          <input type="text" id="occasionInput" name="occasion_message" placeholder="e.g., Birthday - Happy Birthday Bestie!" disabled>
+        </div>
+        <div id="recipientField" class="field hidden">
+          <label for="recipientInput">🧸 Recipient Name / Initials</label>
+          <input type="text" id="recipientInput" name="recipient_details" placeholder="e.g., Initial 'R' or Full Name" disabled>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="deliveryAddress">🏡 Complete Delivery Address *</label>
+        <textarea id="deliveryAddress" name="delivery_address" rows="3" placeholder="House/Flat No., Street/Sector, Landmark, City, State" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="pincodeInput">📍 PIN Code *</label>
+          <input type="text" id="pincodeInput" name="pincode" placeholder="6-digit PIN code" required>
+        </div>
+        <div class="field">
+          <label for="quantityInput">🔢 Quantity *</label>
+          <input type="number" id="quantityInput" name="quantity" min="1" max="50" value="1" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="extraNotes">✨ Extra Notes / Custom Ideas (Optional)</label>
+        <input type="text" id="extraNotes" name="extra_notes" placeholder="Any cute stickers, gift wrap, or special request...">
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem;">🎀 Send Order Request 💌</button>
+    </form>
+
+    <div id="orderReceipt" class="receipt-box hidden"></div>
+  </section>
+
+  <!-- Customer Rating Section -->
+  <section id="ratingSection" class="order-box">
+    <h2>⭐ Rate Sugarplum Studio</h2>
+    <p class="subtitle">Loved your handmade goodies? Tap the stars and leave a sweet note! 🌸</p>
+    <form id="ratingForm" method="POST" action="https://formspree.io/f/mpproeaw">
+      <input type="hidden" name="_subject" value="New Sugarplum Studio Customer Rating">
+      <input type="hidden" name="studio_email" value="Rashikadesginer123@gmail.com">
+      <input type="hidden" id="ratingValueInput" name="rating_stars" value="5" required>
+      <input type="text" name="_gotcha" style="display:none;" tabindex="-1" autocomplete="off">
+
+      <div class="star-row" id="starRow" role="radiogroup" aria-label="Star Rating">
+        <button type="button" class="star-btn active" data-star="1" aria-label="1 star">⭐</button>
+        <button type="button" class="star-btn active" data-star="2" aria-label="2 stars">⭐</button>
+        <button type="button" class="star-btn active" data-star="3" aria-label="3 stars">⭐</button>
+        <button type="button" class="star-btn active" data-star="4" aria-label="4 stars">⭐</button>
+        <button type="button" class="star-btn active" data-star="5" aria-label="5 stars">⭐</button>
+      </div>
+      <div id="ratingLabelText" class="rating-label-text">5 / 5 — Pure Magic! 💖</div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="reviewerName">👤 Your Name *</label>
+          <input type="text" id="reviewerName" name="reviewer_name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="reviewerItem">🎀 Item You Ordered (Optional)</label>
+          <input type="text" id="reviewerItem" name="reviewed_item" placeholder="e.g., Cute Keychain, Mega Scoop...">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reviewComment">💌 Your Review / Feedback *</label>
+        <textarea id="reviewComment" name="review_message" rows="3" placeholder="Tell us what you loved about your order..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem;">✨ Send Rating ⭐</button>
+    </form>
+
+    <div id="ratingReceipt" class="receipt-box hidden"></div>
+  </section>
+
+  <footer style="text-align: center; padding: 28px 10px; color: var(--muted); font-weight: 700;">
+    🎀 Sugarplum Studio — little things, made with love ♡ 🌸 ✨ 🦋 🧁
+  </footer>
+</div>
+
+<script>
+  const catalogItems = {
+    "Keychains": ["Cute Keychain", "Custom Initial Charm Keychain"],
+    "Framed Mandala Arts": ["Framed Mandala Art", "Pastel Mini Mandala Frame"],
+    "Gift Hampers": ["Custom Gift Hamper", "Birthday Surprise Box"],
+    "Room Décor": ["Aesthetic Room Décor", "Pastel Wall Hanging"],
+    "Greeting Cards": ["Handmade Greeting Card", "Pop-Up Cute Card"],
+    "Pipe Cleaner Crafts": ["Pipe Cleaner Craft", "Fuzzy Flower Bouquet"],
+    "Clay Arts": ["Sculpted Clay Art", "Clay Trinket Dish"],
+    "Scoop": ["Mini Scoop", "Common Scoop", "Mega Scoop"]
+  };
+
+  const categorySelect = document.getElementById("categorySelect");
+  const productSelect = document.getElementById("productSelect");
+  const dynamicBox = document.getElementById("dynamicFieldsContainer");
+  const colourField = document.getElementById("colourField");
+  const colourInput = document.getElementById("colourInput");
+  const occasionField = document.getElementById("occasionField");
+  const occasionInput = document.getElementById("occasionInput");
+  const recipientField = document.getElementById("recipientField");
+  const recipientInput = document.getElementById("recipientInput");
+  const orderForm = document.getElementById("orderForm");
+  const orderReceipt = document.getElementById("orderReceipt");
+
+  // --- Sound Effects Engine ---
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function playSound(type = "pop", pitchBoost = 0) {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === "touch") {
+        // Soft pastel water-drop / chime whenever user touches anywhere
+        const notes = [587.33, 659.25, 783.99, 880, 1046.5];
+        const base = notes[Math.floor(Math.random() * notes.length)];
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.25, now + 0.08);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === "pop") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520 + pitchBoost, now);
+        osc.frequency.exponentialRampToValueAtTime(780 + pitchBoost, now + 0.09);
+        gain.gain.setValueAtTime(0.085, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } else if (type === "guider") {
+        // Cute two-note voice chirp for Plum the Girl Guider
+        [740, 987.77].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t = now + i * 0.07;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.14);
+        });
+      } else if (type === "sparkle") {
+        const notes = [659.25, 830.61, 987.77, 1318.51];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t = now + idx * 0.075;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.22);
+        });
+      } else if (type === "softError") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.22);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+    } catch (_) {}
+  }
+
+  // Global touch / click sound + floating sticker sparkle wherever you touch
+  const touchEmojis = ["✨", "💖", "🌸", "🎀", "🦋", "🍬"];
+  let lastTouchTime = 0;
+
+  document.addEventListener("pointerdown", (e) => {
+    const now = Date.now();
+    if (now - lastTouchTime < 70) return;
+    lastTouchTime = now;
+
+    // Spawn cute floating sparkle at touch coordinates
+    const spark = document.createElement("span");
+    spark.className = "touch-sparkle";
+    spark.textContent = touchEmojis[Math.floor(Math.random() * touchEmojis.length)];
+    spark.style.left = e.clientX + "px";
+    spark.style.top = e.clientY + "px";
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 750);
+
+    // Play general touch sound if not clicking a button with its own custom sound
+    if (!e.target.closest("button, .scoop-tier-item, .star-btn")) {
+      playSound("touch");
+    }
+  });
+
+  // --- Girl Guider Character Logic ---
+  const guiderBubble = document.getElementById("guiderBubble");
+  const guiderText = document.getElementById("guiderText");
+  const guiderAvatarBtn = document.getElementById("guiderAvatarBtn");
+  const guiderCloseBtn = document.getElementById("guiderCloseBtn");
+
+  const guiderTips = [
+    "Tip: Tap any 'Order' button on a card and I'll auto-fill the form for you! 🎀",
+    "Try the Scoop box 🥄 — pick Mini, Common, or Mega Scoop for surprise goodies! ✨",
+    "Every order is handmade & custom-priced just for you! 🌸",
+    "Don't forget to write your favorite pastel colours in the order form! 🎨💖",
+    "Loved your order? Scroll down to Rate Us and leave 5 stars! ⭐"
+  ];
+  let tipIndex = 0;
+
+  function guiderSay(message) {
+    guiderBubble.classList.remove("hidden");
+    guiderText.textContent = message;
+    guiderBubble.style.animation = "none";
+    void guiderBubble.offsetWidth;
+    guiderBubble.style.animation = "bubblePop 0.35s ease";
+  }
+
+  guiderAvatarBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    playSound("guider");
+    guiderSay(guiderTips[tipIndex % guiderTips.length]);
+    tipIndex++;
+  });
+
+  guiderCloseBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    playSound("pop");
+    guiderBubble.classList.add("hidden");
+  });
+
+  const soundToggleBtn = document.getElementById("soundToggleBtn");
+  soundToggleBtn.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggleBtn.textContent = soundEnabled ? "🔊 Touch Sound: ON" : "🔇 Touch Sound: OFF";
+    soundToggleBtn.setAttribute("aria-pressed", String(soundEnabled));
+    if (soundEnabled) {
+      playSound("pop", 120);
+      guiderSay("Yay! Touch sounds are back ON! ✨🎵");
+    }
+  });
+
+  function updateFormFields(cat, preselect = "") {
+    const list = catalogItems[cat] || [];
+    if (!list.length) {
+      productSelect.innerHTML = '<option value="">Select category first</option>';
+      productSelect.disabled = true;
+      colourField.classList.add("hidden");
+      occasionField.classList.add("hidden");
+      recipientField.classList.add("hidden");
+      colourInput.disabled = true;
+      occasionInput.disabled = true;
+      recipientInput.disabled = true;
+      dynamicBox.classList.add("hidden");
+      return;
+    }
+
+    productSelect.innerHTML = list
+      .map((item) => `<option value="${item}"${item === preselect ? " selected" : ""}>${item}</option>`)
+      .join("");
+    productSelect.disabled = false;
+
+    const showColour = ["Keychains", "Framed Mandala Arts", "Room Décor", "Pipe Cleaner Crafts", "Clay Arts", "Scoop"].includes(cat);
+    const showOccasion = ["Gift Hampers", "Greeting Cards"].includes(cat);
+    const showRecipient = ["Keychains", "Gift Hampers", "Greeting Cards"].includes(cat);
+
+    colourField.classList.toggle("hidden", !showColour);
+    occasionField.classList.toggle("hidden", !showOccasion);
+    recipientField.classList.toggle("hidden", !showRecipient);
+
+    colourInput.disabled = !showColour;
+    occasionInput.disabled = !showOccasion;
+    recipientInput.disabled = !showRecipient;
+
+    dynamicBox.classList.toggle("hidden", !(showColour || showOccasion || showRecipient));
+  }
+
+  (function initScoop() {
+    const toggleBtn = document.getElementById("scoopToggleBtn");
+    const tiersBox = document.getElementById("scoopTiers");
+    const arrow = document.getElementById("scoopArrow");
+    const tierItems = document.querySelectorAll(".scoop-tier-item");
+
+    toggleBtn.addEventListener("click", () => {
+      playSound("pop", 60);
+      const isHidden = tiersBox.hasAttribute("hidden");
+      if (isHidden) {
+        tiersBox.removeAttribute("hidden");
+        toggleBtn.setAttribute("aria-expanded", "true");
+        arrow.textContent = "▲";
+        guiderSay("Ooh, Scoop time! 🥄 Pick Mini, Common, or Mega Scoop below!");
+      } else {
+        tiersBox.setAttribute("hidden", "");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        arrow.textContent = "▼";
+      }
+    });
+
+    tierItems.forEach((item, idx) => {
+      item.addEventListener("click", () => {
+        playSound("pop", (idx + 1) * 90);
+        tierItems.forEach((el) => el.classList.remove("selected"));
+        item.classList.add("selected");
+        categorySelect.value = "Scoop";
+        updateFormFields("Scoop", item.dataset.tier);
+        guiderSay(`Selected ${item.dataset.tier}! Fill in your details below 💌`);
+        document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  })();
+
+  categorySelect.addEventListener("change", () => {
+    playSound("pop", 40);
+    updateFormFields(categorySelect.value);
+    if (categorySelect.value) {
+      guiderSay(`Great choice! Now pick your ${categorySelect.value} item ✨`);
+    }
+  });
+
+  document.querySelectorAll(".pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      playSound("pop");
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      const filter = pill.dataset.filter;
+      document.querySelectorAll(".product-card").forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("hidden", !match);
+      });
+      guiderSay(filter === "all" ? "Showing all cute categories! ✨" : `Showing ${filter} goodies! 🎀`);
+    });
+  });
+
+  document.querySelectorAll(".order-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playSound("pop", 110);
+      const cat = btn.dataset.cat;
+      const prod = btn.dataset.prod;
+      categorySelect.value = cat;
+      updateFormFields(cat, prod);
+      guiderSay(`Added ${prod} to your form! Fill in your address & tap Send 💌`);
+      document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // --- Order Form Submit ---
+  orderForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = orderForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending Order... 💌";
+
+    const formData = new FormData(orderForm);
+
+    try {
+      const response = await fetch("https://formspree.io/f/mpproeaw", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        playSound("sparkle");
+        guiderSay("Woohoo! Your order request is sent! 💖🎉");
+        orderReceipt.classList.remove("hidden");
+        orderReceipt.innerHTML = `
+          <h3>💖 Order Request Sent!</h3>
+          <p><strong>Name:</strong> ${formData.get("name")}</p>
+          <p><strong>Category &amp; Item:</strong> ${formData.get("category")} — ${formData.get("item")}</p>
+          <p><strong>Quantity:</strong> ${formData.get("quantity")}</p>
+          <p>Your request has been delivered to Sugarplum Studio.</p>
+        `;
+        orderForm.reset();
+        updateFormFields("");
+      } else {
+        playSound("softError");
+        guiderSay("Oops! Something didn't go through—check the message box below 🌸");
+        const errorMsg = result.errors
+          ? result.errors.map((err) => err.message).join(", ")
+          : "Formspree could not process the submission.";
+        orderReceipt.classList.remove("hidden");
+        orderReceipt.innerHTML = `<p><strong>Submission failed:</strong> ${errorMsg}</p>`;
+      }
+    } catch (err) {
+      playSound("softError");
+      console.error("Order submit error:", err);
+      orderReceipt.classList.remove("hidden");
+      orderReceipt.innerHTML = "<p><strong>Network error:</strong> Could not reach Formspree. Please check your connection and try again.</p>";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "🎀 Send Order Request 💌";
+    }
+  });
+
+  // --- Star Rating Picker & Submit ---
+  const starBtns = document.querySelectorAll(".star-btn");
+  const ratingValueInput = document.getElementById("ratingValueInput");
+  const ratingLabelText = document.getElementById("ratingLabelText");
+  const ratingForm = document.getElementById("ratingForm");
+  const ratingReceipt = document.getElementById("ratingReceipt");
+
+  const ratingLabels = {
+    1: "1 / 5 — Needs Extra Love 🌸",
+    2: "2 / 5 — Cute, Room to Grow ✨",
+    3: "3 / 5 — Pretty Sweet! 🍬",
+    4: "4 / 5 — Super Lovely! 🎀",
+    5: "5 / 5 — Pure Magic! 💖"
+  };
+
+  function setStars(count) {
+    ratingValueInput.value = String(count);
+    ratingLabelText.textContent = ratingLabels[count] || "";
+    starBtns.forEach((btn) => {
+      const val = Number(btn.dataset.star);
+      btn.classList.toggle("active", val <= count);
+    });
+  }
+
+  starBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const stars = Number(btn.dataset.star);
+      playSound("pop", stars * 75);
+      setStars(stars);
+      guiderSay(`You picked ${stars} star${stars > 1 ? "s" : ""}! Thank you cutie ⭐`);
+    });
+  });
+
+  ratingForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = ratingForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending Rating... ⭐";
+
+    const formData = new FormData(ratingForm);
+
+    try {
+      const response = await fetch("https://formspree.io/f/mpproeaw", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: formData
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        playSound("sparkle");
+        guiderSay("Thank you so much for your sweet rating! 🌟💖");
+        const starsCount = Number(formData.get("rating_stars") || 5);
+        ratingReceipt.classList.remove("hidden");
+        ratingReceipt.innerHTML = `
+          <h3>🌟 Thank You for Rating Us!</h3>
+          <p><strong>${"⭐".repeat(starsCount)} (${starsCount}/5)</strong> — from <strong>${formData.get("reviewer_name")}</strong></p>
+          <p>"${formData.get("review_message")}"</p>
+        `;
+        ratingForm.reset();
+        setStars(5);
+      } else {
+        playSound("softError");
+        const errorMsg = result.errors
+          ? result.errors.map((err) => err.message).join(", ")
+          : "Formspree could not process your rating.";
+        ratingReceipt.classList.remove("hidden");
+        ratingReceipt.innerHTML = `<p><strong>Submission failed:</strong> ${errorMsg}</p>`;
+      }
+    } catch (err) {
+      playSound("softError");
+      ratingReceipt.classList.remove("hidden");
+      ratingReceipt.innerHTML = "<p><strong>Network error:</strong> Could not reach Formspree. Please check your connection and try again.</p>";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "✨ Send Rating ⭐";
+    }
+  });
+</script>
+</body>
+</html>
