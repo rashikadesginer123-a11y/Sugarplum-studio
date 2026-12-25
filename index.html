@@ -2055,6 +2055,188 @@
   setInterval(spawnDrop, 1100);
 })();
 </script>
+<!-- Sugarplum Studio: Auto Festival Decoration + Web Audio Tunes -->
+<style>
+  #spFestivalRibbon {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    background: rgba(255, 245, 249, 0.94);
+    border: 1.5px solid #ffb8d6;
+    color: #ba3f73;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(224, 93, 148, 0.16);
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+
+  #spFestSoundBtn {
+    position: fixed;
+    bottom: 74px;
+    right: 16px;
+    z-index: 9998;
+    border: 1.5px solid #ffb8d6;
+    background: #fff5f9;
+    color: #ba3f73;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(224, 93, 148, 0.16);
+  }
+
+  .sp-fest-drop {
+    position: fixed;
+    top: -32px;
+    z-index: 9997;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.82;
+    animation: spFestFall linear forwards;
+  }
+
+  @keyframes spFestFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.85; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(108vh) rotate(320deg); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-fest-drop { display: none !important; }
+  }
+</style>
+
+<script>
+(function initSugarplumFestivalsWithSound() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
+
+  const fixedFestivals = [
+    { key: "newyear", name: "Happy New Year", m: 1, start: 1, end: 3, icons: ["✨", "🎉", "🥂", "🌸"], tune: "newyear" },
+    { key: "sankranti", name: "Happy Makar Sankranti", m: 1, start: 13, end: 15, icons: ["🪁", "☀️", "🌼", "✨"], tune: "folk" },
+    { key: "republic", name: "Happy Republic Day", m: 1, start: 25, end: 26, icons: ["🇮🇳", "🧡", "🤍", "💚"], tune: "chime" },
+    { key: "valentine", name: "Happy Valentine's Week", m: 2, start: 10, end: 14, icons: ["💖", "🌷", "💌", "✨"], tune: "soft" },
+    { key: "independence", name: "Happy Independence Day", m: 8, start: 14, end: 15, icons: ["🇮🇳", "🧡", "🤍", "💚"], tune: "chime" },
+    { key: "christmas", name: "Merry Christmas", m: 12, start: 20, end: 26, icons: ["❄️", "🎄", "⭐", "🎁"], tune: "christmas" }
+  ];
+
+  const lunarFestivals = {
+    2026: [
+      { key: "holi", name: "Happy Holi", m: 3, start: 2, end: 5, icons: ["🎨", "💜", "🩷", "💛"], tune: "upbeat" },
+      { key: "rakhi", name: "Happy Raksha Bandhan", m: 8, start: 27, end: 29, icons: ["🧵", "💖", "✨", "🌸"], tune: "soft" },
+      { key: "durga", name: "Shubho Durga Puja", m: 10, start: 16, end: 21, icons: ["🌺", "🪔", "✨", "🪷"], tune: "bells" },
+      { key: "diwali", name: "Happy Diwali", m: 11, start: 6, end: 10, icons: ["🪔", "✨", "🎇", "🌼"], tune: "bells" },
+      { key: "chhath", name: "Happy Chhath Puja", m: 11, start: 14, end: 16, icons: ["☀️", "🪔", "🌼", "✨"], tune: "folk" }
+    ],
+    2027: [
+      { key: "holi", name: "Happy Holi", m: 3, start: 20, end: 23, icons: ["🎨", "💜", "🩷", "💛"], tune: "upbeat" },
+      { key: "rakhi", name: "Happy Raksha Bandhan", m: 8, start: 16, end: 18, icons: ["🧵", "💖", "✨", "🌸"], tune: "soft" },
+      { key: "durga", name: "Shubho Durga Puja", m: 10, start: 6, end: 11, icons: ["🌺", "🪔", "✨", "🪷"], tune: "bells" },
+      { key: "diwali", name: "Happy Diwali", m: 10, start: 27, end: 31, icons: ["🪔", "✨", "🎇", "🌼"], tune: "bells" },
+      { key: "chhath", name: "Happy Chhath Puja", m: 11, start: 3, end: 5, icons: ["☀️", "🪔", "🌼", "✨"], tune: "folk" }
+    ]
+  };
+
+  const allToday = [...fixedFestivals, ...(lunarFestivals[y] || [])];
+  const active = allToday.find((f) => f.m === m && d >= f.start && d <= f.end);
+
+  if (!active) return;
+
+  if (!document.getElementById("spFestivalRibbon")) {
+    const badge = document.createElement("div");
+    badge.id = "spFestivalRibbon";
+    badge.textContent = `${active.icons[0]} ${active.name} from Sugarplum Studio ${active.icons[1]}`;
+    document.body.appendChild(badge);
+  }
+
+  let activeDrops = 0;
+  const maxDrops = 16;
+  function spawnDrop() {
+    if (document.hidden || activeDrops >= maxDrops) return;
+    activeDrops++;
+    const el = document.createElement("span");
+    el.className = "sp-fest-drop";
+    el.textContent = active.icons[Math.floor(Math.random() * active.icons.length)];
+    el.style.left = Math.random() * 96 + "vw";
+    el.style.fontSize = (14 + Math.random() * 10) + "px";
+    const duration = 6 + Math.random() * 5;
+    el.style.animationDuration = duration + "s";
+    document.body.appendChild(el);
+    setTimeout(() => { el.remove(); activeDrops--; }, duration * 1000);
+  }
+  for (let i = 0; i < 6; i++) setTimeout(spawnDrop, i * 350);
+  setInterval(spawnDrop, 1100);
+
+  const tunes = {
+    christmas: [
+      [659.25, 0.18], [659.25, 0.18], [659.25, 0.36],
+      [659.25, 0.18], [659.25, 0.18], [659.25, 0.36],
+      [659.25, 0.18], [783.99, 0.18], [523.25, 0.22], [587.33, 0.18], [659.25, 0.45]
+    ],
+    newyear: [[523.25, 0.16], [659.25, 0.16], [783.99, 0.16], [1046.5, 0.4]],
+    bells:   [[587.33, 0.22], [783.99, 0.22], [880, 0.22], [1174.66, 0.42]],
+    upbeat:  [[523.25, 0.14], [587.33, 0.14], [659.25, 0.14], [783.99, 0.14], [880, 0.28]],
+    folk:    [[440, 0.2], [554.37, 0.2], [659.25, 0.2], [880, 0.35]],
+    soft:    [[523.25, 0.26], [659.25, 0.26], [587.33, 0.26], [493.88, 0.35]],
+    chime:   [[587.33, 0.2], [739.99, 0.2], [880, 0.2], [1174.66, 0.35]]
+  };
+
+  let audioCtx = null;
+  let soundEnabled = false;
+  let playedOnce = false;
+
+  function playFestivalTune() {
+    const seq = tunes[active.tune] || tunes.chime;
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    let t = audioCtx.currentTime + 0.04;
+    seq.forEach(([freq, dur]) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.exponentialRampToValueAtTime(0.06, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+      t += dur + 0.04;
+    });
+  }
+
+  const btn = document.createElement("button");
+  btn.id = "spFestSoundBtn";
+  btn.type = "button";
+  btn.textContent = "🎶 Play Tune";
+  btn.addEventListener("click", () => {
+    soundEnabled = true;
+    btn.textContent = "🔊 Replay Tune";
+    playFestivalTune();
+  });
+  document.body.appendChild(btn);
+
+  const unlockOnce = () => {
+    if (playedOnce || soundEnabled) return;
+    playedOnce = true;
+    playFestivalTune();
+    btn.textContent = "🔊 Replay Tune";
+  };
+  document.addEventListener("pointerdown", unlockOnce, { once: true });
+})();
+</script>
 
 </body>
 </html>
